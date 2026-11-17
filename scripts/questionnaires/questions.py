@@ -293,6 +293,88 @@ SUIVI = {
 }
 
 # --------------------------------------------------------------------------
+# Version métier : couvreur, site très simple (une page)
+# --------------------------------------------------------------------------
+COUVREUR_CONNAISSANCE = {
+    'title': 'Faisons connaissance',
+    'intro': 'Un site simple, ce sont surtout les bonnes informations au bon endroit. Des mots-clés suffisent.',
+    'blocks': [
+        {
+            'title': 'Vous et votre entreprise',
+            'questions': [
+                ("Nom de l'entreprise, tel qu'il doit apparaître sur le site", 'S'),
+                ('Depuis quand êtes-vous couvreur ? Seul ou avec une équipe (combien de personnes) ?', 'S'),
+                ('Téléphone et e-mail à afficher. Votre adresse complète, ou seulement la ville ?', 'M'),
+                ('Vos horaires, et si vous répondez en dehors (urgences, week-end)', 'S'),
+                ("Votre zone d'intervention : communes principales, ou un rayon en km autour de chez vous", 'S'),
+            ],
+        },
+        {
+            'title': 'Votre image',
+            'questions': [
+                ('Avez-vous un logo ? Des couleurs (camion, cartes de visite) à reprendre ?', 'S'),
+                ('3 mots pour décrire votre entreprise (ex. : sérieux, rapide, soigné, familial, de confiance)', 'S'),
+                ("Un site de couvreur ou d'artisan que vous aimez bien, ou que vous n'aimez pas du tout (lien)", 'M'),
+            ],
+        },
+    ],
+}
+
+COUVREUR = {
+    'title': 'Votre métier de couvreur',
+    'intro': "C'est le cœur de la page : ce que vous faites, pourquoi on peut vous faire confiance, et comment vous joindre.",
+    'blocks': [
+        {
+            'title': 'Vos travaux',
+            'questions': [
+                ('Vos travaux, du plus demandé au moins demandé (ex. : réparation de fuite, réfection complète, démoussage et hydrofuge, zinguerie et gouttières, fenêtres de toit, isolation, charpente…)', 'L'),
+                ('Les matériaux que vous posez : tuiles, ardoises, zinc, bac acier, autre ?', 'S'),
+                ('Travaux que vous ne faites pas, pour éviter les demandes inutiles', 'S'),
+                ('Clients : particuliers, syndics de copropriété, entreprises, collectivités ?', 'S'),
+            ],
+        },
+        {
+            'title': 'Urgences et devis',
+            'questions': [
+                ('Intervenez-vous en urgence (fuite, tuiles envolées, bâchage après tempête) ? Sous quel délai ?', 'M'),
+                ('Devis gratuit ? Déplacement gratuit pour le devis ? Jusqu’à quelle distance ?', 'S'),
+                ('Quelle phrase mettre en grand en haut de la page ? (ex. : « Devis gratuit sous 48 h », « Urgence fuite 7j/7 »)', 'S'),
+                ('Le bouton principal : appeler, ou envoyer une demande de devis ?', 'S'),
+                ('Pour vos devis, que doit indiquer le client dans le formulaire ? (commune, type de travaux, photos du toit, urgence…)', 'M'),
+            ],
+        },
+        {
+            'title': 'Ce qui rassure vos clients',
+            'questions': [
+                ('Votre assurance décennale : nom de l’assureur et zone couverte (à afficher, c’est obligatoire sur vos devis et rassurant sur le site)', 'M'),
+                ('Labels ou qualifications : Qualibat, RGE (utile pour les aides à l’isolation), Compagnon, autre ?', 'S'),
+                ('Avez-vous des photos de chantiers, idéalement avant / après ? Combien environ ?', 'S'),
+                ('Avez-vous une fiche Google avec des avis ? Sinon, voulez-vous que je vous aide à la créer ?', 'S'),
+                ('Avez-vous déjà un nom de domaine (ex. : couverture-dupont.fr) ? Sinon, 2 idées', 'S'),
+            ],
+        },
+        {
+            'title': 'Délais et budget',
+            'questions': [
+                ('Pour quand aimeriez-vous que le site soit en ligne ?', 'S'),
+                ('Préférez-vous payer en une fois, en 2 ou en 3 fois ?', 'S'),
+                ('Le meilleur moment pour vous appeler (en dehors des chantiers)', 'S'),
+            ],
+        },
+    ],
+}
+
+CHECK_COUVREUR = [
+    "Votre logo, si vous en avez un (le fichier d'origine, ou une photo nette de la carte de visite)",
+    '5 à 10 photos de chantiers, avant / après si possible (les originaux du téléphone, pas des captures)',
+    'Une photo de vous ou de votre équipe sur un chantier ou devant le camion (facultatif, mais très rassurant)',
+    "Votre attestation d'assurance décennale",
+    'Votre numéro SIRET (pour les mentions légales)',
+    'Vos certificats Qualibat, RGE ou autres, si vous en avez',
+    'Le lien de votre fiche Google, si vous en avez une',
+]
+
+# --------------------------------------------------------------------------
 # Check-lists
 # --------------------------------------------------------------------------
 CHECK_BASE = [
@@ -352,6 +434,16 @@ OFFERS = [
         'pitch': 'Une page claire pour être trouvé sur Google et contacté en un clic.',
         'sections': [commun(), ESSENTIEL],
         'checklist': CHECK_BASE,
+    },
+    {
+        'slug': 'couvreur',
+        'file': 'Metier-Couvreur',
+        'short': 'Couvreur',
+        'title': 'Site pour couvreur',
+        'price': 'Formule Essentiel · 500 – 900 € · site d’une page',
+        'pitch': 'Une page simple pour être trouvé sur Google, rassurer vos clients et recevoir vos demandes de devis.',
+        'sections': [COUVREUR_CONNAISSANCE, COUVREUR],
+        'checklist': CHECK_COUVREUR,
     },
     {
         'slug': 'vitrine',
