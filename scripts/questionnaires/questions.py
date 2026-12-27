@@ -88,7 +88,6 @@ DELAIS = {
     'questions': [
         ('Avez-vous une date limite ? (ouverture, salon, saison, événement)', 'S'),
         ('Quel budget pouvez-vous y consacrer ? Une fourchette suffit.', 'S'),
-        ('Préférez-vous payer en une fois, en 2 ou en 3 fois ?', 'S'),
         ('Qui validera les maquettes et les textes de votre côté ?', 'S'),
         ('Le meilleur moyen et le meilleur moment pour vous joindre', 'S'),
     ],
@@ -357,7 +356,6 @@ COUVREUR = {
             'title': 'Délais et budget',
             'questions': [
                 ('Pour quand aimeriez-vous que le site soit en ligne ?', 'S'),
-                ('Préférez-vous payer en une fois, en 2 ou en 3 fois ?', 'S'),
                 ('Le meilleur moment pour vous appeler (en dehors des chantiers)', 'S'),
             ],
         },

@@ -1,4 +1,4 @@
-import nodemailer from 'nodemailer';
+import nodemailer, { type Transporter } from 'nodemailer';
 import { site } from './site';
 
 const HOST = new URL(site.url).host;
@@ -13,9 +13,9 @@ export interface ContactPayload {
   meta?: { ip?: string | null; chain?: string };
 }
 
-let transporter: nodemailer.Transporter | null = null;
+let transporter: Transporter | null = null;
 
-function getTransporter(): nodemailer.Transporter {
+function getTransporter(): Transporter {
   if (transporter) return transporter;
 
   const host = process.env.SMTP_HOST;
@@ -91,7 +91,7 @@ export async function sendContactEmail(data: ContactPayload) {
   return getTransporter().sendMail({
     from,
     to,
-    replyTo: `${name} <${email}>`,
+    replyTo: { name, address: email },
     subject: `[${ref ?? 'Contact'}] ${projectType} — ${name}`,
     text,
     html,
@@ -183,7 +183,7 @@ export async function sendReviewEmail(data: ReviewPayload) {
   return getTransporter().sendMail({
     from,
     to,
-    replyTo: `${name} <${email}>`,
+    replyTo: { name, address: email },
     subject: `[Avis ${rating}/5] ${name}${role ? ` — ${role}` : ''}`,
     text: textBody,
     html,

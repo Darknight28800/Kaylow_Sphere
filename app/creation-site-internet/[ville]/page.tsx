@@ -125,7 +125,7 @@ export default async function CityPage({ params }: { params: Promise<{ ville: st
             <SectionHeading
               eyebrow="Formules"
               title="Des tarifs clairs, pensés pour les petites structures"
-              intro="Prix nets (TVA non applicable), devis gratuit, paiement en 2 ou 3 fois sans frais. Toutes les formules sont détaillées sur la page Tarifs."
+              intro="Prix nets (TVA non applicable), devis gratuit et fixe. Toutes les formules sont détaillées sur la page Tarifs."
             />
             <Link href="/tarifs" className="btn-primary">
               Voir les tarifs

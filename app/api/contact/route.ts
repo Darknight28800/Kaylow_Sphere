@@ -8,7 +8,7 @@ import { site } from '@/lib/site';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const required = (msg: string) => ({ required_error: msg, invalid_type_error: msg });
+const required = (msg: string) => ({ error: msg });
 
 const schema = z.object({
   name: z.string(required('Indiquez votre nom')).trim().min(2, 'Nom trop court').max(120),

@@ -20,7 +20,7 @@ export const metadata = pageMetadata({
 
 const promises: [string, string][] = [
   ['Prix nets', 'TVA non applicable : le prix affiché est le prix payé.'],
-  ['Paiement en 2 ou 3 fois', 'Sans frais, pour lisser votre budget.'],
+  ['Devis gratuit', 'Le premier échange et le devis ne vous coûtent rien.'],
   ['Devis fixe', 'Rien ne bouge sans votre accord écrit.'],
   ['Le site est à vous', 'Nom de domaine à votre nom, site remis à la livraison.'],
 ];

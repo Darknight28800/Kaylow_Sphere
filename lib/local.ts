@@ -25,7 +25,7 @@ export interface City {
 const commonFaq = (at: string): FaqItem[] => [
   {
     q: `Combien coûte un site internet ${at} ?`,
-    a: 'Le prix dépend du nombre de pages et des fonctionnalités. Toutes les formules sont détaillées sur la page Tarifs. Le devis est gratuit et fixe une fois validé ; le paiement peut se faire en 2 ou 3 fois.',
+    a: 'Le prix dépend du nombre de pages et des fonctionnalités. Toutes les formules sont détaillées sur la page Tarifs. Le devis est gratuit et fixe une fois validé.',
   },
   {
     q: 'En combien de temps mon site peut-il être en ligne ?',

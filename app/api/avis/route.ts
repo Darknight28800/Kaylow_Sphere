@@ -8,7 +8,7 @@ import { site } from '@/lib/site';
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
-const required = (msg: string) => ({ required_error: msg, invalid_type_error: msg });
+const required = (msg: string) => ({ error: msg });
 
 const schema = z.object({
   name: z.string(required('Indiquez votre nom')).trim().min(2, 'Nom trop court').max(120),
@@ -29,7 +29,7 @@ const schema = z.object({
     .min(20, 'Avis trop court (20 caractères minimum)')
     .max(1500, 'Avis trop long (1 500 caractères maximum)'),
   consent: z.literal(true, {
-    errorMap: () => ({ message: 'Merci d’accepter la publication de votre avis.' }),
+    error: 'Merci d’accepter la publication de votre avis.',
   }),
   company: z.string().max(0).optional(), // honeypot : doit rester vide
 });

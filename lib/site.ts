@@ -491,7 +491,7 @@ export const pricingFaq: FaqItem[] = [
   },
   {
     q: 'Puis-je payer en plusieurs fois ?',
-    a: 'Oui, en 2 ou 3 fois sans frais : un acompte au démarrage, le solde à la mise en ligne ou étalé sur les mois suivants.',
+    a: 'Non, je ne propose pas de paiement en plusieurs fois. Les modalités de règlement sont indiquées sur votre devis.',
   },
   {
     q: 'Pourquoi les prix sont-ils sans TVA ?',

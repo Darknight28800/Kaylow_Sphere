@@ -133,7 +133,7 @@ export default async function TradePage({ params }: { params: Promise<{ metier: 
             <SectionHeading
               eyebrow="Formules"
               title="Une formule adaptée à votre activité"
-              intro="Devis gratuit, prix nets (TVA non applicable), paiement en 2 ou 3 fois sans frais. Toutes les formules sont détaillées sur la page Tarifs."
+              intro="Devis gratuit et fixe, prix nets (TVA non applicable). Toutes les formules sont détaillées sur la page Tarifs."
             />
             <Link href="/tarifs" className="btn-primary">
               Voir les tarifs
