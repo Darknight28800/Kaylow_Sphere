@@ -406,7 +406,6 @@ export const extras: Offer[] = [
     per: '/ mois',
     pitch: 'Votre site surveillé, à jour et sauvegardé, sans y penser.',
     includes: [
-      'Hébergement et nom de domaine gérés pour vous',
       'Surveillance de la disponibilité',
       'Mises à jour de sécurité et sauvegardes',
       '1 h de modifications par mois',
