@@ -342,4 +342,6 @@ au navigateur) : **après toute modification, redéployer**.
 | `MAIL_FROM` | `Kaylow Sphere <david.antoina@kaylowsphere.com>` |
 | `MAIL_TO` | `david.antoina@kaylowsphere.com` |
 | `TRUSTED_PROXY_COUNT` | facultatif, **1 par défaut** (mesuré sur Hostinger : la dernière adresse de `X-Forwarded-For` est la bonne). Diagnostic : ligne « Chaîne XFF » des e-mails de contact. |
+| `BREVO_API_KEY`, `ALERT_EMAIL` | alerte par e-mail via l'API Brevo (adresse hors de kaylowsphere.com ; la clé expire après 90 jours sans utilisation, chaque demande reçue la garde active, contrôle : `alertReady` dans la réponse de l'API) si l'e-mail du formulaire de contact ne part pas (`lib/alert.ts`), sans donnée du visiteur |
+| `CONTACT_BACKUP_DIR` | facultatif. Copies de secours des demandes (`lib/contact-backup.ts`) ; défaut en prod : `~/kaylowsphere-demandes`, purge après 90 jours. `NON-ENVOYE` dans le nom = demande à traiter à la main |
 | `SMTP_TLS_INSECURE` | **dev uniquement** (antivirus local), jamais en production |

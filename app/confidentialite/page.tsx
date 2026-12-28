@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPage() {
   return (
     <Section className="aura">
-      <LegalDoc title="Politique de confidentialité" updated="Août 2026">
+      <LegalDoc title="Politique de confidentialité" updated="Décembre 2026">
         <p>
           Cette politique décrit comment {site.legalName} («&nbsp;{site.name}&nbsp;») traite les
           données personnelles collectées sur {site.url}, conformément au Règlement général sur la
@@ -40,7 +40,9 @@ export default function PrivacyPage() {
           légitime à répondre à une sollicitation commerciale.
           <br />
           <strong>Durée de conservation :</strong> les messages sont conservés{' '}
-          {site.contactRetention}, puis supprimés.
+          {site.contactRetention}, puis supprimés. Une copie de secours est enregistrée sur
+          l&apos;hébergement du site, hors de tout accès public, et supprimée au-delà de 90 jours, à
+          la réception d&apos;une nouvelle demande.
         </p>
 
         <h3>Avis clients (page « Laisser un avis »)</h3>

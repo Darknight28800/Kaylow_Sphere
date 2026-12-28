@@ -1,5 +1,7 @@
 import { NextResponse } from 'next/server';
 import { z } from 'zod';
+import { keepAlertKeyAlive, sendAlert } from '@/lib/alert';
+import { markSent, saveContact } from '@/lib/contact-backup';
 import { clientIp, forwardedChain, isAllowedOrigin } from '@/lib/http';
 import { sendContactEmail } from '@/lib/mailer';
 import { createRateLimiter } from '@/lib/rate-limit';
@@ -69,17 +71,43 @@ export async function POST(request: Request) {
     return NextResponse.json({ ok: true });
   }
 
+  // Copie de secours AVANT l'envoi : une panne SMTP ne fait plus perdre la demande.
+  const file = await saveContact(parsed.data);
+  const saved = file !== null;
+
   try {
     await sendContactEmail({ ...parsed.data, meta: { ip, chain: forwardedChain(request) } });
-    return NextResponse.json({ ok: true });
+    if (file) await markSent(file);
+    const alertReady = await keepAlertKeyAlive();
+    // `saved` et `alertReady` : contrôle de la sauvegarde et de la clé Brevo en prod.
+    return NextResponse.json({ ok: true, saved, alertReady });
   } catch (err) {
     console.error('[api/contact] Échec de l’envoi :', err);
+    const code = smtpErrorCode(err);
+    const alerted = await sendAlert(
+      '⚠️ Formulaire kaylowsphere.com : une demande n’est pas partie',
+      [
+        'Le formulaire du site n’a pas pu envoyer une demande vers votre boîte mail.',
+        '',
+        `Référence : ${parsed.data.ref ?? '—'}`,
+        `Erreur : ${code}`,
+        saved
+          ? 'La demande est sauvegardée : hPanel → Gestionnaire de fichiers → dossier kaylowsphere-demandes, fichier « NON-ENVOYE ».'
+          : 'ATTENTION : la sauvegarde a échoué aussi. Le visiteur a été invité à écrire par e-mail.',
+      ].join('\n'),
+    );
+
+    // Demande conservée ET David prévenu : pour le visiteur, elle est bien reçue.
+    if (saved && alerted) return NextResponse.json({ ok: true, saved, code });
+
     return NextResponse.json(
       {
         error: `Le message n'a pas pu être envoyé pour le moment. Vous pouvez m'écrire directement à ${site.email}.`,
         // Catégorie grossière, sans détail sensible : permet de diagnostiquer
         // la prod sans accès aux journaux de l'hébergeur.
-        code: smtpErrorCode(err),
+        code,
+        saved,
+        alerted,
       },
       { status: 502 },
     );

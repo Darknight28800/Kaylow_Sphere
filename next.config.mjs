@@ -41,6 +41,9 @@ const SERVER_ENV_KEYS = [
   'MAIL_FROM',
   'MAIL_TO',
   'TRUSTED_PROXY_COUNT',
+  'BREVO_API_KEY',
+  'ALERT_EMAIL',
+  'CONTACT_BACKUP_DIR',
 ];
 const serverEnv = Object.fromEntries(
   SERVER_ENV_KEYS.filter((k) => process.env[k] !== undefined && process.env[k] !== '').map((k) => [

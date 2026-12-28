@@ -31,6 +31,10 @@ function getTransporter(): Transporter {
     port: Number(process.env.SMTP_PORT) || 587,
     secure: process.env.SMTP_SECURE === 'true',
     auth: { user, pass },
+    // Échec rapide (2 min par défaut) : l'alerte doit partir avant que le visiteur abandonne.
+    connectionTimeout: 10_000,
+    greetingTimeout: 10_000,
+    socketTimeout: 20_000,
     // Échappatoire DEV UNIQUEMENT : certains antivirus (Norton, ESET…) inspectent
     // le trafic SMTP et présentent un certificat re-signé non vérifiable. Ne
     // JAMAIS activer en production (le serveur Hostinger n'a pas ce problème).
