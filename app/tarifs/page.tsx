@@ -142,18 +142,18 @@ export default function TarifsPage() {
           />
         </Reveal>
         <Reveal className="mt-12">
-          <dl className="glass divide-y divide-white/10 overflow-hidden">
+          <dl className="flex flex-wrap gap-4">
             {priceOptions.map((o) => (
               <div
                 key={o.name}
-                className="grid gap-x-6 gap-y-1 px-6 py-4 sm:grid-cols-[1fr_auto] sm:items-center"
+                className="glass w-full px-6 py-5 sm:w-[calc(50%-0.5rem)] lg:w-[340px]"
               >
                 <dt className="font-medium text-white">{o.name}</dt>
-                <dd className="font-heading text-xl font-bold text-white sm:row-span-2 sm:text-right">
+                <dd className="mt-1 font-heading text-2xl font-bold text-white">
                   {o.from && <span className="text-sm font-medium text-white/60">dès </span>}
                   {euro.format(o.price)}&nbsp;€
                 </dd>
-                <dd className="text-sm text-white/65">{o.detail}</dd>
+                <dd className="mt-2 text-sm leading-relaxed text-white/65">{o.detail}</dd>
               </div>
             ))}
           </dl>
@@ -169,8 +169,21 @@ export default function TarifsPage() {
             intro="Vous avez déjà un développeur, ou vous voulez avancer par étapes ? Je dessine votre site et je vous remets les fichiers."
           />
         </Reveal>
-        <Reveal className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
-          <ul className="glass-panel space-y-3 p-7">
+        <Reveal className="mt-12">
+          <dl className="flex flex-wrap gap-4">
+            {mockupOffer.tiers.map((t) => (
+              <div
+                key={t.name}
+                className="glass w-full px-6 py-5 sm:w-[calc(50%-0.5rem)] lg:w-[340px]"
+              >
+                <dt className="font-medium text-white">{t.name}</dt>
+                <dd className="mt-1 font-heading text-2xl font-bold text-white">
+                  {euro.format(t.price)}&nbsp;€
+                </dd>
+              </div>
+            ))}
+          </dl>
+          <ul className="mt-6 grid max-w-4xl gap-x-8 gap-y-3 sm:grid-cols-2">
             {mockupOffer.includes.map((item) => (
               <li key={item} className="flex gap-2.5 text-sm text-white/75">
                 <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
@@ -178,18 +191,8 @@ export default function TarifsPage() {
               </li>
             ))}
           </ul>
-          <dl className="glass divide-y divide-white/10 overflow-hidden">
-            {mockupOffer.tiers.map((t) => (
-              <div key={t.name} className="flex items-center justify-between gap-6 px-6 py-4">
-                <dt className="font-medium text-white">{t.name}</dt>
-                <dd className="shrink-0 font-heading text-xl font-bold text-white">
-                  {euro.format(t.price)}&nbsp;€
-                </dd>
-              </div>
-            ))}
-          </dl>
         </Reveal>
-        <p className="mt-6 text-sm leading-relaxed text-white/60">
+        <p className="mt-6 max-w-4xl text-sm leading-relaxed text-white/60">
           À ne pas confondre avec la maquette gratuite comprise dans chaque formule : un aperçu de
           la page d&apos;accueil, avec une série de retouches, pour valider votre projet avant le
           devis. Cet aperçu n&apos;est pas réutilisable ailleurs.
