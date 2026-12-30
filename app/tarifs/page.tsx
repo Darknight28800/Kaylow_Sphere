@@ -8,7 +8,15 @@ import Reveal from '@/components/Reveal';
 import Testimonials from '@/components/Testimonials';
 import { Section, SectionHeading } from '@/components/Section';
 import { Stagger, StaggerItem } from '@/components/Stagger';
-import { assoOffers, extras, offers, priceFactors, priceOptions, pricingFaq } from '@/lib/site';
+import {
+  assoOffers,
+  extras,
+  mockupOffer,
+  offers,
+  priceFactors,
+  priceOptions,
+  pricingFaq,
+} from '@/lib/site';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
@@ -152,6 +160,42 @@ export default function TarifsPage() {
         </Reveal>
       </Section>
 
+      {/* Maquette seule */}
+      <Section className="!pt-0">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Maquette seule"
+            title="Le design, sans la création du site"
+            intro="Vous avez déjà un développeur, ou vous voulez avancer par étapes ? Je dessine votre site et je vous remets les fichiers."
+          />
+        </Reveal>
+        <Reveal className="mt-12 grid gap-6 lg:grid-cols-[1fr_1.2fr]">
+          <ul className="glass-panel space-y-3 p-7">
+            {mockupOffer.includes.map((item) => (
+              <li key={item} className="flex gap-2.5 text-sm text-white/75">
+                <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+          <dl className="glass divide-y divide-white/10 overflow-hidden">
+            {mockupOffer.tiers.map((t) => (
+              <div key={t.name} className="flex items-center justify-between gap-6 px-6 py-4">
+                <dt className="font-medium text-white">{t.name}</dt>
+                <dd className="shrink-0 font-heading text-xl font-bold text-white">
+                  {euro.format(t.price)}&nbsp;€
+                </dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+        <p className="mt-6 text-sm leading-relaxed text-white/60">
+          À ne pas confondre avec la maquette gratuite comprise dans chaque formule : un aperçu de
+          la page d&apos;accueil, avec une série de retouches, pour valider votre projet avant le
+          devis. Cet aperçu n&apos;est pas réutilisable ailleurs.
+        </p>
+      </Section>
+
       {/* Associations */}
       <Section id="associations" tone="panel" className="scroll-mt-20 border-y border-white/10">
         <div className="grid gap-12 lg:grid-cols-[0.9fr_1.4fr] lg:items-start">
@@ -211,7 +255,7 @@ export default function TarifsPage() {
           <SectionHeading
             eyebrow="Après la mise en ligne"
             title="Suivi et prestations ponctuelles"
-            intro="Pour un site déjà en ligne, réalisé par moi ou par un autre prestataire."
+            intro="Pour entretenir, moderniser ou corriger un site déjà en ligne, réalisé par moi ou par un autre prestataire."
           />
         </Reveal>
         <Stagger className="mt-14 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">

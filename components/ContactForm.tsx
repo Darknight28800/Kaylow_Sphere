@@ -14,6 +14,7 @@ function makeRef() {
 const PROJECT_TYPES = [
   'Site vitrine',
   'Application web sur mesure',
+  'Maquette seule',
   'Maintenance / évolutions',
   'Autre / je ne sais pas encore',
 ];

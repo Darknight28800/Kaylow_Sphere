@@ -144,10 +144,10 @@ VITRINE = {
 
 VITRINE_PRO = {
     'title': 'Les fonctions avancées',
-    'intro': 'Ces questions préparent la prise de rendez-vous, le blog, les avis et l’image premium du site.',
+    'intro': 'Ces questions préparent le blog, les avis, l’image premium du site et, en option, la prise de rendez-vous.',
     'blocks': [
         {
-            'title': 'Prise de rendez-vous ou devis détaillé',
+            'title': 'En option : prise de rendez-vous en ligne',
             'questions': [
                 ("Que doit-on pouvoir réserver ? (type d'intervention, durée de chacune)", 'M'),
                 ('Vos créneaux disponibles, vos jours off, vos périodes de congés', 'M'),
@@ -178,9 +178,24 @@ VITRINE_PRO = {
     ],
 }
 
+MAQUETTE = {
+    'title': 'Votre maquette',
+    'intro': 'Ces questions servent à chiffrer et à dessiner votre maquette, sans création du site.',
+    'blocks': [{
+        'questions': [
+            ("Combien de pages faut-il dessiner ? (page d'accueil, jusqu'à 5 pages, jusqu'à 10 pages)", 'S'),
+            ('Lesquelles ? (ex. : Accueil, Prestations, Réalisations, À propos, Contact)', 'M'),
+            ('Pour chaque page, que doit-on y trouver absolument ?', 'L'),
+            ('Qui développera le site : un prestataire déjà choisi, vous-même, moi plus tard ?', 'S'),
+            ("Avec quel outil ce site sera-t-il créé, si vous le savez ? (WordPress, Wix, développement sur mesure…)", 'S'),
+            ('Votre développeur a-t-il besoin de fichiers dans un format précis ?', 'S'),
+        ],
+    }],
+}
+
 SUR_MESURE = {
     'title': 'Votre application',
-    'intro': "Ces questions cadrent le besoin avant le devis ; on les approfondira ensemble lors d'un rendez-vous.",
+    'intro': "Ces questions cadrent le besoin avant la maquette et le devis ; on les approfondira ensemble lors d'un rendez-vous.",
     'blocks': [
         {
             'title': 'Le problème à résoudre',
@@ -387,6 +402,14 @@ CHECK_BASE = [
     'Les accès à votre nom de domaine et à votre hébergement actuels, si vous en avez',
 ]
 
+CHECK_MAQUETTE = [
+    "Votre logo, dans la meilleure qualité possible (le fichier d'origine si vous l'avez)",
+    'Vos photos : vous, votre équipe, vos réalisations, vos locaux (les originaux)',
+    'Vos textes, même provisoires',
+    'Votre charte graphique, si vous en avez une (couleurs, polices)',
+    'Les liens des sites que vous aimez',
+]
+
 CHECK_ASSO = [
     "Le logo de l'association, dans la meilleure qualité possible",
     "Des photos d'activités et d'événements (avec l'accord des personnes reconnaissables)",
@@ -428,7 +451,7 @@ OFFERS = [
         'file': '1-Essentiel',
         'short': 'Essentiel',
         'title': 'Formule Essentiel',
-        'price': '500 – 900 € · site d’une page',
+        'price': '600 – 1 000 € · site d’une page',
         'pitch': 'Une page claire pour être trouvé sur Google et contacté en un clic.',
         'sections': [commun(), ESSENTIEL],
         'checklist': CHECK_BASE,
@@ -438,7 +461,7 @@ OFFERS = [
         'file': 'Metier-Couvreur',
         'short': 'Couvreur',
         'title': 'Site pour couvreur',
-        'price': 'Formule Essentiel · 500 – 900 € · site d’une page',
+        'price': 'Formule Essentiel · 600 – 1 000 € · site d’une page',
         'pitch': 'Une page simple pour être trouvé sur Google, rassurer vos clients et recevoir vos demandes de devis.',
         'sections': [COUVREUR_CONNAISSANCE, COUVREUR],
         'checklist': CHECK_COUVREUR,
@@ -448,7 +471,7 @@ OFFERS = [
         'file': '2-Vitrine',
         'short': 'Vitrine',
         'title': 'Formule Vitrine',
-        'price': '1 000 – 1 900 € · jusqu’à 5 pages',
+        'price': '1 200 – 2 000 € · jusqu’à 5 pages',
         'pitch': "Le site complet d'une petite entreprise, pensé pour vous ramener des clients.",
         'sections': [commun(), VITRINE],
         'checklist': CHECK_BASE,
@@ -458,7 +481,7 @@ OFFERS = [
         'file': '3-Vitrine-Pro',
         'short': 'Vitrine Pro',
         'title': 'Formule Vitrine Pro',
-        'price': '2 000 – 3 500 € · jusqu’à 10 pages',
+        'price': '2 200 – 3 500 € · jusqu’à 10 pages',
         'pitch': 'Pour se démarquer : un site premium, animé, qui travaille pour vous.',
         'sections': [commun(), VITRINE, VITRINE_PRO],
         'checklist': CHECK_BASE,
@@ -468,7 +491,7 @@ OFFERS = [
         'file': '4-Application-sur-mesure',
         'short': 'Application sur mesure',
         'title': 'Application sur mesure',
-        'price': 'À partir de 3 000 € · sur devis',
+        'price': 'À partir de 4 000 € · sur devis',
         'pitch': "Un outil métier qu'aucun logiciel du marché ne couvre.",
         'sections': [
             {
@@ -495,7 +518,7 @@ OFFERS = [
         'file': '6-Refonte-et-optimisation',
         'short': 'Refonte',
         'title': 'Refonte et optimisation',
-        'price': 'Refonte 800 – 2 500 € · optimisation 150 – 600 €',
+        'price': 'Refonte 900 – 3 000 € · optimisation 150 – 600 €',
         'pitch': 'Votre site actuel repensé ou remis d’aplomb : plus moderne, plus rapide, mieux référencé.',
         'sections': [commun(), REFONTE],
         'checklist': CHECK_REFONTE,
@@ -505,7 +528,7 @@ OFFERS = [
         'file': '7-Suivi-Serenite',
         'short': 'Suivi Sérénité',
         'title': 'Suivi Sérénité',
-        'price': '50 € / mois · associations 30 € / mois',
+        'price': '50 € / mois · avec réservation 80 € · associations 30 €',
         'pitch': 'Votre site surveillé, à jour et sauvegardé, sans y penser.',
         'sections': [
             {
@@ -516,5 +539,22 @@ OFFERS = [
             SUIVI,
         ],
         'checklist': CHECK_SUIVI,
+    },
+    {
+        'slug': 'maquette',
+        'file': '8-Maquette-seule',
+        'short': 'Maquette seule',
+        'title': 'Maquette seule',
+        'price': '180 – 800 € · de 1 à 10 pages',
+        'pitch': 'Le design de votre site, avec les fichiers remis pour le développeur de votre choix.',
+        'sections': [
+            {
+                'title': 'Faisons connaissance',
+                'intro': 'Quelques questions sur vous et sur l’image que vous voulez donner.',
+                'blocks': [ACTIVITE, CLIENTS, IMAGE, DELAIS],
+            },
+            MAQUETTE,
+        ],
+        'checklist': CHECK_MAQUETTE,
     },
 ]

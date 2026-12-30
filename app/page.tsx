@@ -39,7 +39,7 @@ const steps: ProcessStep[] = [
   {
     num: '02',
     title: 'Maquette',
-    desc: 'Je vous prépare une maquette gratuite. Vous voyez à quoi ressemblera votre site et vous la validez avant le devis.',
+    desc: 'Je vous prépare une maquette gratuite de votre page d’accueil. Vous voyez à quoi ressemblera votre site et vous la validez avant le devis.',
   },
   {
     num: '03',

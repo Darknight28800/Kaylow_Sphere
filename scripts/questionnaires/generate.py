@@ -353,6 +353,16 @@ class Doc:
             for line in wrap(txt, 'Inter', 8.5, sw):
                 c.drawString(sx, ty, line)
                 ty -= 12
+        if o['slug'] not in ('suivi', 'maquette'):
+            c.setFont('Inter-Medium', 8.5)
+            c.setFillColor(HexColor('#C4CBE6'))
+            c.drawString(
+                M,
+                55,
+                "Ensuite, je prépare une maquette gratuite de votre page d'accueil : vous la validez avant de recevoir le devis."
+                if o['slug'] != 'sur-mesure'
+                else "Ensuite, je prépare une maquette gratuite de l'écran principal : vous la validez avant de recevoir le devis.",
+            )
         c.setFont('Inter', 8)
         c.setFillColor(HexColor('#7E88B0'))
         c.drawString(

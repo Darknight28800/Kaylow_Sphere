@@ -64,7 +64,7 @@ export const services: Service[] = [
     description:
       "Je conçois et développe des sites vitrines sur mesure : une présence en ligne claire, rapide à charger et pensée mobile d'abord. Le référencement naturel de base est intégré dès la livraison — titres, descriptions, structure des contenus et sitemap.",
     points: [
-      'Maquette gratuite, à valider avant le devis',
+      "Maquette gratuite de la page d'accueil, à valider avant le devis",
       'Design sur mesure, fidèle à votre identité',
       'Responsive, testé mobile en priorité',
       'Temps de chargement optimisés (images compressées, chargement différé)',
@@ -81,7 +81,7 @@ export const services: Service[] = [
     description:
       "Vous avez un besoin métier qu'aucun outil du marché ne couvre ? Je développe l'application de A à Z : cadrage, maquettes, développement front et back, mise en production. Je privilégie une première version utile rapidement (MVP), puis on itère.",
     points: [
-      'Maquette gratuite, à valider avant le devis',
+      "Maquette gratuite de l'écran principal, à valider avant le devis",
       'Cadrage du besoin et priorisation des fonctionnalités',
       'Front-end React, back-end Node.js / Express',
       'Base de données et API sur mesure',
@@ -294,6 +294,8 @@ export interface Offer {
   per?: string;
   pitch: string;
   includes: string[];
+  /** Tarifs particuliers, affichés sous la liste. */
+  rates?: { label: string; value: string }[];
   delay?: string;
   highlight?: boolean;
 }
@@ -307,7 +309,7 @@ export const offers: Offer[] = [
     priceMax: 1000,
     pitch: 'Une page claire pour être trouvé sur Google et contacté en un clic.',
     includes: [
-      'Maquette gratuite, à valider avant le devis',
+      "Maquette gratuite de la page d'accueil, à valider avant le devis",
       "Site d'une page : présentation, prestations, zone d'intervention, horaires",
       "Adapté au mobile, bouton d'appel direct",
       'Formulaire de contact',
@@ -324,7 +326,7 @@ export const offers: Offer[] = [
     priceMax: 2000,
     pitch: "Le site complet d'une petite entreprise, pensé pour vous ramener des clients.",
     includes: [
-      'Maquette gratuite, à valider avant le devis',
+      "Maquette gratuite de la page d'accueil, à valider avant le devis",
       "Jusqu'à 5 pages, design sur mesure à vos couleurs",
       'Galerie de réalisations ou de photos',
       'Formulaire de demande de devis',
@@ -342,7 +344,7 @@ export const offers: Offer[] = [
     priceMax: 3500,
     pitch: 'Pour se démarquer : un site premium, animé, qui travaille pour vous.',
     includes: [
-      'Maquette gratuite, à valider avant le devis',
+      "Maquette gratuite de la page d'accueil, à valider avant le devis",
       "Jusqu'à 10 pages, design et animations premium",
       'Actualités ou blog',
       'Formulaire de devis détaillé',
@@ -359,7 +361,7 @@ export const offers: Offer[] = [
     from: true,
     pitch: 'Un site relié à votre organisation, ou un outil métier complet.',
     includes: [
-      'Maquette gratuite, à valider avant le devis',
+      "Maquette gratuite de l'écran principal, à valider avant le devis",
       'Réservation reliée à votre agenda, espace client, gestion interne…',
       'Cadrage du besoin',
       'Première version utile rapidement, puis évolutions',
@@ -377,7 +379,7 @@ export const assoOffers: Offer[] = [
     priceMax: 600,
     pitch: "Présenter l'association et recevoir adhésions et dons en ligne.",
     includes: [
-      'Maquette gratuite, à valider avant le devis',
+      "Maquette gratuite de la page d'accueil, à valider avant le devis",
       "Site d'une page : présentation, activités, agenda",
       "Boutons d'adhésion et de dons en ligne (HelloAsso)",
       'Formulaire de contact',
@@ -393,7 +395,7 @@ export const assoOffers: Offer[] = [
     priceMax: 1200,
     pitch: "Faire vivre l'association en ligne et donner envie de la rejoindre.",
     includes: [
-      'Maquette gratuite, à valider avant le devis',
+      "Maquette gratuite de la page d'accueil, à valider avant le devis",
       "Jusqu'à 5 pages : actualités, agenda, galerie photos",
       "Adhésions, dons et billetterie d'événements (HelloAsso)",
       'Page partenaires et soutiens',
@@ -417,8 +419,11 @@ export const extras: Offer[] = [
       'Surveillance de la disponibilité',
       'Mises à jour de sécurité et sauvegardes',
       '1 h de modifications par mois',
-      'Site avec réservation en ligne : 80 € / mois',
-      'Associations : 30 € / mois',
+    ],
+    rates: [
+      { label: 'Avec réservation en ligne', value: '80 € / mois' },
+      { label: 'Associations', value: '30 € / mois' },
+      { label: 'Hébergement et domaine', value: 'Non compris' },
     ],
   },
   {
@@ -426,10 +431,11 @@ export const extras: Offer[] = [
     name: 'Refonte',
     price: 900,
     priceMax: 3000,
-    pitch: 'Votre site actuel entièrement repensé : plus moderne, plus rapide, adapté au mobile.',
+    pitch: 'Votre site actuel entièrement repensé : plus moderne et plus rapide.',
     includes: [
+      "Maquette gratuite de la page d'accueil, à valider avant le devis",
+      'Nouveau design, adapté au mobile',
       'Reprise de vos contenus',
-      'Nouveau design, avec maquette gratuite avant le devis',
       'Redirections pour garder votre référencement',
       'Prix selon le nombre de pages du site existant',
     ],
@@ -440,7 +446,12 @@ export const extras: Offer[] = [
     price: 150,
     priceMax: 600,
     pitch: "Vitesse, référencement, erreurs : votre site existant remis d'aplomb.",
-    includes: ['Audit et rapport clair', 'Corrections prioritaires', 'Vitesse et SEO de base'],
+    includes: [
+      'Audit et rapport clair',
+      'Devis fixe avant les corrections',
+      'Corrections prioritaires',
+      'Vitesse et référencement de base',
+    ],
   },
   {
     key: 'a-la-demande',
@@ -448,7 +459,11 @@ export const extras: Offer[] = [
     price: 45,
     per: '/ heure',
     pitch: 'Une modification ponctuelle, sans abonnement.',
-    includes: ['Textes, photos, nouvelle section', 'Facturé au temps réel passé'],
+    includes: [
+      'Textes, photos, nouvelle section',
+      'Temps estimé avant de commencer',
+      'Facturé au temps réel passé',
+    ],
   },
 ];
 
@@ -490,6 +505,21 @@ export const priceOptions: PriceOption[] = [
     from: true,
   },
 ];
+
+/** Maquette seule, sans création du site (page /tarifs). */
+export const mockupOffer: { includes: string[]; tiers: { name: string; price: number }[] } = {
+  includes: [
+    'Versions ordinateur et téléphone',
+    '2 séries de retouches',
+    'Fichiers remis, à confier au développeur de votre choix',
+    'Prix déduit si vous me confiez la création du site dans les 3 mois',
+  ],
+  tiers: [
+    { name: "Page d'accueil", price: 180 },
+    { name: "Jusqu'à 5 pages", price: 450 },
+    { name: "Jusqu'à 10 pages", price: 800 },
+  ],
+};
 
 /** Ce qui place un projet en bas ou en haut de sa fourchette. */
 export const priceFactors: { factor: string; low: string; high: string }[] = [
@@ -538,7 +568,11 @@ export const pricingFaq: FaqItem[] = [
   },
   {
     q: 'Comment se passe la validation de mon site ?',
-    a: "Après un premier échange, je vous prépare une maquette gratuite : vous voyez à quoi ressemblera votre site. Une fois la maquette validée, je vous envoie le devis. La création ne démarre qu'après votre accord sur ce devis.",
+    a: "Après un premier échange, je vous prépare une maquette gratuite de votre page d'accueil, avec une série de retouches : vous voyez à quoi ressemblera votre site. Une fois la maquette validée, je vous envoie le devis. La création ne démarre qu'après votre accord sur ce devis.",
+  },
+  {
+    q: 'Quelle différence entre la maquette gratuite et la maquette seule ?',
+    a: "La maquette gratuite sert à valider votre projet avant le devis : c'est un aperçu de la page d'accueil, qui n'est pas réutilisable ailleurs. La maquette seule est une prestation à part : elle couvre jusqu'à 10 pages, et je vous remets les fichiers pour les confier au développeur de votre choix.",
   },
   {
     q: "Qu'est-ce qui n'est pas compris dans le prix ?",

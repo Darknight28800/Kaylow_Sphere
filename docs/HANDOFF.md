@@ -69,7 +69,7 @@ npm run dev        # http://localhost:3000
 
 | Sujet | Où | Détail |
 |---|---|---|
-| **Page Tarifs** | `app/tarifs/page.tsx`, données dans `lib/site.ts` (`offers`, `assoOffers`, `extras`, `priceOptions`, `priceFactors`, `pricingFaq`) | Fourchettes : Essentiel 600–1 000 €, Vitrine 1 200–2 000 €, Vitrine Pro 2 200–3 500 € (sans rendez-vous en ligne), sur mesure dès 4 000 €, Asso 350–600 € / 700–1 200 €, Refonte 900–3 000 €, Optimisation 150–600 €, Suivi Sérénité **50 €/mois** (80 € avec réservation, 30 € associations), à la demande 45 €/h. Tableau « Ce qui fait varier le prix », FAQ. Engagements affichés et validés : prix nets (TVA non applicable), devis gratuit et fixe (pas de paiement en plusieurs fois, décision du 27/12/2026), domaine au nom du client. Montants formatés par `OfferCard` (espace insécable à partir de 1 000). |
+| **Page Tarifs** | `app/tarifs/page.tsx`, données dans `lib/site.ts` (`offers`, `assoOffers`, `extras`, `priceOptions`, `priceFactors`, `pricingFaq`) | Fourchettes : Essentiel 600–1 000 €, Vitrine 1 200–2 000 €, Vitrine Pro 2 200–3 500 € (sans rendez-vous en ligne), sur mesure dès 4 000 €, Asso 350–600 € / 700–1 200 €, Refonte 900–3 000 €, Optimisation 150–600 €, Suivi Sérénité **50 €/mois** (80 € avec réservation, 30 € associations), à la demande 45 €/h. **Maquette seule** 180 / 450 / 800 € (1, 5 ou 10 pages, fichiers remis, prix déduit si création sous 3 mois ; `mockupOffer`). **Maquette gratuite** : aperçu de la page d'accueil, une série de retouches, validée avant le devis, non réutilisable ailleurs. Tableau « Ce qui fait varier le prix », FAQ. Engagements affichés et validés : prix nets (TVA non applicable), devis gratuit et fixe (pas de paiement en plusieurs fois, décision du 27/12/2026), domaine au nom du client. Montants formatés par `OfferCard` (espace insécable à partir de 1 000). |
 | **Avis clients** | `app/avis/page.tsx`, `components/ReviewForm.tsx`, `app/api/avis/route.ts`, `lib/mailer.ts` (`sendReviewEmail`), `components/Testimonials.tsx` | L'avis arrive **par e-mail pour modération**, avec un bloc prêt à coller dans `testimonials` (`lib/site.ts`). Section « Avis » affichée seulement si la liste n'est pas vide (accueil, tarifs, avis). Aucun avis publié pour l'instant. Lien « Laisser un avis » dans le pied de page. |
 | **Téléphone** | `lib/site.ts` (`phone`, `phoneHref`) | 06 58 16 86 89, dans le pied de page et sur Contact. Pas de réseaux sociaux (choix de l'utilisateur, rien à publier pour l'instant). |
 | **Ticket de contact premium** | `components/ReceiptPrinter.tsx`, `app/globals.css` (`.printer-*`, `.ticket-*`) | Imprimante métal sombre, ticket papier grainé, bande holographique, talon détachable, tampon « Demande reçue ». La référence `KS-XXXX` est envoyée à l'API et figure dans **le sujet de l'e-mail** de contact. |
@@ -104,7 +104,7 @@ délai de livraison affiché, bouton « retour en haut ».
 ### Questionnaires clients (PDF remplissables, ajout du 17/10)
 
 - `docs/questionnaires/` : un PDF par formule (Essentiel, Vitrine, Vitrine Pro, sur mesure,
-  associations, refonte, suivi), à envoyer aux clients ; ils répondent dans les champs et
+  associations, refonte, suivi, maquette seule), à envoyer aux clients ; ils répondent dans les champs et
   renvoient le fichier par e-mail. Remplissage vérifié par programme ; **pas encore testé dans
   Adobe Reader, Aperçu (Mac) ni sur téléphone** : faire un essai complet avant le premier envoi.
 - Questions dans `scripts/questionnaires/questions.py`, mise en page dans `generate.py`.

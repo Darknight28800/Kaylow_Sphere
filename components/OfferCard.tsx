@@ -79,21 +79,30 @@ export default function OfferCard({ offer, compact = false }: { offer: Offer; co
         ))}
       </ul>
 
+      {offer.rates && (
+        <dl className="mt-5 space-y-2 border-t border-white/10 pt-4 text-sm">
+          {offer.rates.map((r) => (
+            <div key={r.label} className="flex items-baseline justify-between gap-4">
+              <dt className="text-white/65">{r.label}</dt>
+              <dd className="shrink-0 font-medium text-white">{r.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+
       <div className="mt-auto pt-6">
         {offer.delay && (
           <p className="mb-4 font-mono text-[11px] uppercase tracking-[0.16em] text-white/50">
             Délai · {offer.delay}
           </p>
         )}
-        {!compact && (
-          <Link
-            href="/contact"
-            className={`${offer.highlight ? 'btn-primary' : 'btn-outline'} w-full`}
-          >
-            {offer.price === null ? 'Décrire mon projet' : 'Demander un devis'}
-            <Icon name="arrow-right" className="h-4 w-4" />
-          </Link>
-        )}
+        <Link
+          href="/contact"
+          className={`${offer.highlight ? 'btn-primary' : 'btn-outline'} w-full`}
+        >
+          {offer.price === null ? 'Décrire mon projet' : 'Demander un devis'}
+          <Icon name="arrow-right" className="h-4 w-4" />
+        </Link>
       </div>
     </article>
   );
