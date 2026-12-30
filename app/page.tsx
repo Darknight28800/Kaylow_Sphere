@@ -38,16 +38,21 @@ const steps: ProcessStep[] = [
   },
   {
     num: '02',
+    title: 'Maquette',
+    desc: 'Je vous prépare une maquette gratuite. Vous voyez à quoi ressemblera votre site et vous la validez avant le devis.',
+  },
+  {
+    num: '03',
     title: 'Devis',
     desc: 'Je vous envoie une proposition chiffrée et un calendrier. Rien ne démarre sans votre validation écrite.',
   },
   {
-    num: '03',
+    num: '04',
     title: 'Développement',
     desc: 'Je livre par étapes : vous voyez le projet avancer et validez au fur et à mesure.',
   },
   {
-    num: '04',
+    num: '05',
     title: 'Mise en ligne',
     desc: 'Déploiement, tests multi-appareils, puis suivi après lancement pour que tout reste à jour.',
   },

@@ -284,7 +284,7 @@ export interface Offer {
   name: string;
   /** Montant affiché (bas de fourchette). `null` = sur devis. */
   price: number | null;
-  /** Haut de fourchette : affiche « 500 – 900 € ». */
+  /** Haut de fourchette : affiche « 600 – 1 000 € ». */
   priceMax?: number;
   /** Affiche « à partir de » devant le prix (sans haut de fourchette). */
   from?: boolean;
@@ -301,10 +301,11 @@ export const offers: Offer[] = [
   {
     key: 'essentiel',
     name: 'Essentiel',
-    price: 500,
-    priceMax: 900,
+    price: 600,
+    priceMax: 1000,
     pitch: 'Une page claire pour être trouvé sur Google et contacté en un clic.',
     includes: [
+      'Maquette gratuite, à valider avant le devis',
       "Site d'une page : présentation, prestations, zone d'intervention, horaires",
       "Adapté au mobile, bouton d'appel direct",
       'Formulaire de contact',
@@ -317,10 +318,11 @@ export const offers: Offer[] = [
   {
     key: 'vitrine',
     name: 'Vitrine',
-    price: 1000,
-    priceMax: 1900,
+    price: 1200,
+    priceMax: 2000,
     pitch: "Le site complet d'une petite entreprise, pensé pour vous ramener des clients.",
     includes: [
+      'Maquette gratuite, à valider avant le devis',
       "Jusqu'à 5 pages, design sur mesure à vos couleurs",
       'Galerie de réalisations ou de photos',
       'Formulaire de demande de devis',
@@ -334,13 +336,14 @@ export const offers: Offer[] = [
   {
     key: 'vitrine-pro',
     name: 'Vitrine Pro',
-    price: 2000,
+    price: 2200,
     priceMax: 3500,
     pitch: 'Pour se démarquer : un site premium, animé, qui travaille pour vous.',
     includes: [
+      'Maquette gratuite, à valider avant le devis',
       "Jusqu'à 10 pages, design et animations premium",
       'Actualités ou blog',
-      'Prise de rendez-vous en ligne ou devis détaillé',
+      'Formulaire de devis détaillé',
       'Section avis clients et carte de votre zone',
       'Optimisation poussée de la vitesse',
       '1 mois de suivi inclus après la mise en ligne',
@@ -349,13 +352,14 @@ export const offers: Offer[] = [
   },
   {
     key: 'sur-mesure',
-    name: 'Application sur mesure',
-    price: 3000,
+    name: 'Sur mesure',
+    price: 4000,
     from: true,
-    pitch: "Un outil métier qu'aucun logiciel du marché ne couvre.",
+    pitch: 'Un site relié à votre organisation, ou un outil métier complet.',
     includes: [
-      'Espace client, réservation, gestion interne…',
-      'Cadrage du besoin et maquettes',
+      'Maquette gratuite, à valider avant le devis',
+      'Réservation reliée à votre agenda, espace client, gestion interne…',
+      'Cadrage du besoin',
       'Première version utile rapidement, puis évolutions',
       'Mise en production et accompagnement',
     ],
@@ -371,6 +375,7 @@ export const assoOffers: Offer[] = [
     priceMax: 600,
     pitch: "Présenter l'association et recevoir adhésions et dons en ligne.",
     includes: [
+      'Maquette gratuite, à valider avant le devis',
       "Site d'une page : présentation, activités, agenda",
       "Boutons d'adhésion et de dons en ligne (HelloAsso)",
       'Formulaire de contact',
@@ -386,6 +391,7 @@ export const assoOffers: Offer[] = [
     priceMax: 1200,
     pitch: "Faire vivre l'association en ligne et donner envie de la rejoindre.",
     includes: [
+      'Maquette gratuite, à valider avant le devis',
       "Jusqu'à 5 pages : actualités, agenda, galerie photos",
       "Adhésions, dons et billetterie d'événements (HelloAsso)",
       'Page partenaires et soutiens',
@@ -409,14 +415,15 @@ export const extras: Offer[] = [
       'Surveillance de la disponibilité',
       'Mises à jour de sécurité et sauvegardes',
       '1 h de modifications par mois',
+      'Site avec réservation en ligne : 80 € / mois',
       'Associations : 30 € / mois',
     ],
   },
   {
     key: 'refonte',
     name: 'Refonte',
-    price: 800,
-    priceMax: 2500,
+    price: 900,
+    priceMax: 3000,
     pitch: 'Votre site actuel entièrement repensé : plus moderne, plus rapide, adapté au mobile.',
     includes: [
       'Reprise de vos contenus',
@@ -436,10 +443,49 @@ export const extras: Offer[] = [
   {
     key: 'a-la-demande',
     name: 'À la demande',
-    price: 35,
+    price: 45,
     per: '/ heure',
     pitch: 'Une modification ponctuelle, sans abonnement.',
     includes: ['Textes, photos, nouvelle section', 'Facturé au temps réel passé'],
+  },
+];
+
+export interface PriceOption {
+  name: string;
+  detail: string;
+  price: number;
+  /** Affiche « dès » devant le prix. */
+  from?: boolean;
+}
+
+/** Options ajoutées à une formule (page /tarifs). */
+export const priceOptions: PriceOption[] = [
+  {
+    name: 'Page supplémentaire',
+    detail: 'Une prestation, une activité ou une page de présentation en plus.',
+    price: 90,
+  },
+  {
+    name: 'Page de commune',
+    detail: 'Une page dédiée à une commune où vous intervenez.',
+    price: 80,
+  },
+  {
+    name: "Carte d'intervention",
+    detail: 'Votre zone de déplacement sur une carte. Comprise dans la formule Vitrine Pro.',
+    price: 80,
+  },
+  {
+    name: 'Rendez-vous avec un outil existant',
+    detail:
+      "Intégration d'un service de prise de rendez-vous. Son abonnement éventuel reste à part.",
+    price: 250,
+  },
+  {
+    name: 'Réservation sur mesure',
+    detail: 'Créneaux reliés à votre agenda, confirmations et rappels par e-mail.',
+    price: 1200,
+    from: true,
   },
 ];
 
@@ -459,7 +505,7 @@ export const priceFactors: { factor: string; low: string; high: string }[] = [
   {
     factor: 'Fonctionnalités',
     low: 'Formulaire de contact, bouton d’appel',
-    high: 'Rendez-vous en ligne, paiement, espace membres, multilingue',
+    high: 'Devis détaillé, actualités, plusieurs formulaires',
   },
   {
     factor: 'Référencement',
@@ -482,7 +528,11 @@ export interface FaqItem {
 export const pricingFaq: FaqItem[] = [
   {
     q: 'Pourquoi une fourchette de prix ?',
-    a: 'Deux sites « vitrine » peuvent demander un travail très différent (nombre de pages, textes à rédiger, fonctionnalités…). La fourchette vous donne un ordre de grandeur honnête ; après un premier échange gratuit, je vous envoie un devis fixe qui ne bouge plus sans votre accord écrit.',
+    a: 'Deux sites « vitrine » peuvent demander un travail très différent (nombre de pages, textes à rédiger, fonctionnalités…). La fourchette vous donne un ordre de grandeur honnête ; après un premier échange et une maquette gratuits, je vous envoie un devis fixe qui ne bouge plus sans votre accord écrit.',
+  },
+  {
+    q: 'Comment se passe la validation de mon site ?',
+    a: "Après un premier échange, je vous prépare une maquette gratuite : vous voyez à quoi ressemblera votre site. Une fois la maquette validée, je vous envoie le devis. La création ne démarre qu'après votre accord sur ce devis.",
   },
   {
     q: "Qu'est-ce qui n'est pas compris dans le prix ?",

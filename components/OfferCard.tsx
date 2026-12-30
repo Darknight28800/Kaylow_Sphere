@@ -7,7 +7,7 @@ import type { Offer } from '@/lib/site';
  * 4 chiffres (« 1 200 »), qu'Intl fr-FR ne groupe pas : une fourchette
  * « 700 – 1200 » côtoierait sinon « 2 000 – 3 500 ».
  */
-const euro = {
+export const euro = {
   format: (n: number) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, '\u00a0'),
 };
 

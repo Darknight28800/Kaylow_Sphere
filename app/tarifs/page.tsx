@@ -2,25 +2,25 @@ import Link from 'next/link';
 import CtaBand from '@/components/CtaBand';
 import Faq from '@/components/Faq';
 import Icon from '@/components/Icon';
-import OfferCard from '@/components/OfferCard';
+import OfferCard, { euro } from '@/components/OfferCard';
 import PageHeader from '@/components/PageHeader';
 import Reveal from '@/components/Reveal';
 import Testimonials from '@/components/Testimonials';
 import { Section, SectionHeading } from '@/components/Section';
 import { Stagger, StaggerItem } from '@/components/Stagger';
-import { assoOffers, extras, offers, priceFactors, pricingFaq } from '@/lib/site';
+import { assoOffers, extras, offers, priceFactors, priceOptions, pricingFaq } from '@/lib/site';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Tarifs',
   description:
-    'Création de site internet dès 500 € en Eure-et-Loir : formules pour artisans, commerçants et indépendants, tarif solidaire pour les associations, suivi à 50 €/mois.',
+    'Création de site internet dès 600 € en Eure-et-Loir : formules pour artisans, commerçants et indépendants, tarif solidaire pour les associations, suivi à 50 €/mois.',
   path: '/tarifs',
 });
 
 const promises: [string, string][] = [
   ['Prix nets', 'TVA non applicable : le prix affiché est le prix payé.'],
-  ['Devis gratuit', 'Le premier échange et le devis ne vous coûtent rien.'],
+  ['Maquette et devis gratuits', 'Vous validez la maquette avant le devis, sans engagement.'],
   ['Devis fixe', 'Rien ne bouge sans votre accord écrit.'],
   ['Le site est à vous', 'Nom de domaine à votre nom, site remis à la livraison.'],
 ];
@@ -31,7 +31,7 @@ export default function TarifsPage() {
       <PageHeader
         eyebrow="Tarifs"
         title="Un site pro, à un prix juste"
-        intro="Des formules claires, pensées pour les budgets des artisans, commerçants, indépendants et associations d'Eure-et-Loir. Le premier échange et le devis sont gratuits."
+        intro="Des formules claires, pensées pour les budgets des artisans, commerçants, indépendants et associations d'Eure-et-Loir. Le premier échange, la maquette et le devis sont gratuits."
       >
         <Link href="/contact" className="btn-primary">
           Demander un devis gratuit
@@ -121,6 +121,34 @@ export default function TarifsPage() {
               ))}
             </dl>
           </div>
+        </Reveal>
+      </Section>
+
+      {/* Options */}
+      <Section className="!pt-0">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Options"
+            title="Ajoutez seulement ce qui vous sert"
+            intro="Ces options s'ajoutent au prix de votre formule. Elles sont toujours chiffrées dans le devis, avant de commencer."
+          />
+        </Reveal>
+        <Reveal className="mt-12">
+          <dl className="glass divide-y divide-white/10 overflow-hidden">
+            {priceOptions.map((o) => (
+              <div
+                key={o.name}
+                className="grid gap-x-6 gap-y-1 px-6 py-4 sm:grid-cols-[1fr_auto] sm:items-center"
+              >
+                <dt className="font-medium text-white">{o.name}</dt>
+                <dd className="font-heading text-xl font-bold text-white sm:row-span-2 sm:text-right">
+                  {o.from && <span className="text-sm font-medium text-white/60">dès </span>}
+                  {euro.format(o.price)}&nbsp;€
+                </dd>
+                <dd className="text-sm text-white/65">{o.detail}</dd>
+              </div>
+            ))}
+          </dl>
         </Reveal>
       </Section>
 
