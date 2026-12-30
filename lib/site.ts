@@ -412,7 +412,7 @@ export const extras: Offer[] = [
   {
     key: 'maintenance',
     name: 'Suivi Sérénité',
-    price: 50,
+    price: 60,
     per: '/ mois',
     pitch: 'Votre site surveillé, à jour et sauvegardé, sans y penser.',
     includes: [
@@ -421,7 +421,7 @@ export const extras: Offer[] = [
       '1 h de modifications par mois',
     ],
     rates: [
-      { label: 'Avec réservation en ligne', value: '80 € / mois' },
+      { label: 'Avec réservation en ligne', value: '90 € / mois' },
       { label: 'Associations', value: '30 € / mois' },
       { label: 'Hébergement et domaine', value: 'Non compris' },
     ],
@@ -443,8 +443,8 @@ export const extras: Offer[] = [
   {
     key: 'optimisation',
     name: 'Optimisation',
-    price: 150,
-    priceMax: 600,
+    price: 200,
+    priceMax: 700,
     pitch: "Vitesse, référencement, erreurs : votre site existant remis d'aplomb.",
     includes: [
       'Audit et rapport clair',
@@ -456,7 +456,7 @@ export const extras: Offer[] = [
   {
     key: 'a-la-demande',
     name: 'À la demande',
-    price: 45,
+    price: 50,
     per: '/ heure',
     pitch: 'Une modification ponctuelle, sans abonnement.',
     includes: [
@@ -480,28 +480,28 @@ export const priceOptions: PriceOption[] = [
   {
     name: 'Page supplémentaire',
     detail: 'Une prestation, une activité ou une page de présentation en plus.',
-    price: 90,
+    price: 120,
   },
   {
     name: 'Page de commune',
     detail: 'Une page dédiée à une commune où vous intervenez.',
-    price: 80,
+    price: 90,
   },
   {
     name: "Carte d'intervention",
     detail: 'Votre zone de déplacement sur une carte. Comprise dans la formule Vitrine Pro.',
-    price: 80,
+    price: 90,
   },
   {
     name: 'Rendez-vous avec un outil existant',
     detail:
       "Intégration d'un service de prise de rendez-vous. Son abonnement éventuel reste à part.",
-    price: 250,
+    price: 270,
   },
   {
     name: 'Réservation sur mesure',
     detail: 'Créneaux reliés à votre agenda, confirmations et rappels par e-mail.',
-    price: 1200,
+    price: 1500,
     from: true,
   },
 ];

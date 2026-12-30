@@ -518,7 +518,7 @@ OFFERS = [
         'file': '6-Refonte-et-optimisation',
         'short': 'Refonte',
         'title': 'Refonte et optimisation',
-        'price': 'Refonte 900 – 3 000 € · optimisation 150 – 600 €',
+        'price': 'Refonte 900 – 3 000 € · optimisation 200 – 700 €',
         'pitch': 'Votre site actuel repensé ou remis d’aplomb : plus moderne, plus rapide, mieux référencé.',
         'sections': [commun(), REFONTE],
         'checklist': CHECK_REFONTE,
@@ -528,7 +528,7 @@ OFFERS = [
         'file': '7-Suivi-Serenite',
         'short': 'Suivi Sérénité',
         'title': 'Suivi Sérénité',
-        'price': '50 € / mois · avec réservation 80 € · associations 30 €',
+        'price': '60 € / mois · avec réservation 90 € · associations 30 €',
         'pitch': 'Votre site surveillé, à jour et sauvegardé, sans y penser.',
         'sections': [
             {

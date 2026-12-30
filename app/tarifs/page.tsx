@@ -22,7 +22,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Tarifs',
   description:
-    'Création de site internet dès 600 € en Eure-et-Loir : formules pour artisans, commerçants et indépendants, tarif solidaire pour les associations, suivi à 50 €/mois.',
+    'Création de site internet dès 600 € en Eure-et-Loir : formules pour artisans, commerçants et indépendants, tarif solidaire pour les associations, suivi à 60 €/mois.',
   path: '/tarifs',
 });
 
