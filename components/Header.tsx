@@ -61,7 +61,7 @@ export default function Header() {
           <Logo />
         </Link>
 
-        <nav className="hidden items-center gap-7 md:flex" aria-label="Navigation principale">
+        <nav className="hidden items-center gap-7 lg:flex" aria-label="Navigation principale">
           {nav.map((item) => (
             <Link
               key={item.to}
@@ -83,7 +83,7 @@ export default function Header() {
 
         <button
           type="button"
-          className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-white/15 text-white md:hidden"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-[3px] border border-white/15 text-white lg:hidden"
           aria-expanded={open}
           aria-controls="menu-mobile"
           aria-label={open ? 'Fermer le menu' : 'Ouvrir le menu'}
@@ -110,7 +110,7 @@ export default function Header() {
       </div>
 
       {open && (
-        <div id="menu-mobile" className="border-t border-white/10 bg-navy md:hidden">
+        <div id="menu-mobile" className="border-t border-white/10 bg-navy lg:hidden">
           <nav className="container-page flex flex-col gap-1 py-4" aria-label="Navigation mobile">
             {nav.map((item) => (
               <Link
