@@ -64,6 +64,7 @@ export const services: Service[] = [
     description:
       "Je conçois et développe des sites vitrines sur mesure : une présence en ligne claire, rapide à charger et pensée mobile d'abord. Le référencement naturel de base est intégré dès la livraison — titres, descriptions, structure des contenus et sitemap.",
     points: [
+      'Maquette gratuite, à valider avant le devis',
       'Design sur mesure, fidèle à votre identité',
       'Responsive, testé mobile en priorité',
       'Temps de chargement optimisés (images compressées, chargement différé)',
@@ -80,6 +81,7 @@ export const services: Service[] = [
     description:
       "Vous avez un besoin métier qu'aucun outil du marché ne couvre ? Je développe l'application de A à Z : cadrage, maquettes, développement front et back, mise en production. Je privilégie une première version utile rapidement (MVP), puis on itère.",
     points: [
+      'Maquette gratuite, à valider avant le devis',
       'Cadrage du besoin et priorisation des fonctionnalités',
       'Front-end React, back-end Node.js / Express',
       'Base de données et API sur mesure',
@@ -326,7 +328,7 @@ export const offers: Offer[] = [
       "Jusqu'à 5 pages, design sur mesure à vos couleurs",
       'Galerie de réalisations ou de photos',
       'Formulaire de demande de devis',
-      'Référencement local renforcé : une page par prestation, communes desservies',
+      'Référencement local renforcé : une page par prestation, communes desservies citées sur le site',
       '1 h de prise en main pour gérer votre site',
       'Mise en ligne et 3 séries de retouches',
     ],
@@ -427,7 +429,7 @@ export const extras: Offer[] = [
     pitch: 'Votre site actuel entièrement repensé : plus moderne, plus rapide, adapté au mobile.',
     includes: [
       'Reprise de vos contenus',
-      'Nouveau design',
+      'Nouveau design, avec maquette gratuite avant le devis',
       'Redirections pour garder votre référencement',
       'Prix selon le nombre de pages du site existant',
     ],
@@ -491,7 +493,11 @@ export const priceOptions: PriceOption[] = [
 
 /** Ce qui place un projet en bas ou en haut de sa fourchette. */
 export const priceFactors: { factor: string; low: string; high: string }[] = [
-  { factor: 'Nombre de pages', low: 'Une page ou quelques pages', high: '10 pages et plus' },
+  {
+    factor: 'Nombre de pages',
+    low: 'Une page ou quelques pages',
+    high: 'Le maximum de pages prévu par la formule',
+  },
   {
     factor: 'Design',
     low: 'Mise en page soignée à vos couleurs',
@@ -510,7 +516,7 @@ export const priceFactors: { factor: string; low: string; high: string }[] = [
   {
     factor: 'Référencement',
     low: 'Bases : titres, descriptions, fiche Google',
-    high: 'Une page par prestation et par commune desservie',
+    high: 'Une page par prestation, communes mises en avant',
   },
   {
     factor: 'Existant',

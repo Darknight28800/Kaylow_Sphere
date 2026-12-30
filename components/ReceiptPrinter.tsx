@@ -278,7 +278,7 @@ function ReceiptPaper({
             <dl className="mt-5 space-y-2 text-[12px]">
               <Leader label="Client" value={receipt.name || '—'} />
               <Leader label="Projet" value={receipt.projectType} />
-              <Leader label="Devis" value="Gratuit, sans engagement" />
+              <Leader label="Maquette et devis" value="Gratuits" />
             </dl>
 
             {/* Prochaines étapes */}
@@ -292,7 +292,8 @@ function ReceiptPaper({
               />
               <Step n="1" title="Lecture de votre demande" note="aujourd'hui" active />
               <Step n="2" title="Réponse personnalisée" note="sous 48 h ouvrées" />
-              <Step n="3" title="Proposition & devis" note="après échange" />
+              <Step n="3" title="Maquette gratuite" note="après échange" />
+              <Step n="4" title="Devis" note="maquette validée" />
             </ol>
           </div>
 

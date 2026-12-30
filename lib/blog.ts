@@ -70,7 +70,7 @@ export const posts: Post[] = [
       {
         h2: 'Mes tarifs',
         paragraphs: [
-          'Pour les artisans, commerçants et associations d’Eure-et-Loir, je propose des formules adaptées à chaque taille de projet, du site d’une page au site vitrine complet. Toutes les formules et leurs prix sont sur la page [Tarifs](/tarifs).',
+          'Pour les artisans, commerçants et associations d’Eure-et-Loir, je propose des formules adaptées à chaque taille de projet, du site d’une page au site vitrine complet. La maquette et le devis sont gratuits : vous validez la maquette avant de recevoir le devis. Toutes les formules et leurs prix sont sur la page [Tarifs](/tarifs).',
           'Vous avez déjà un site ? Commencez par un [audit gratuit](/audit-gratuit) : vous saurez ce qui mérite d’être amélioré avant de dépenser quoi que ce soit.',
         ],
       },

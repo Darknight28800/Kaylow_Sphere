@@ -160,7 +160,7 @@ export default function HomePage() {
           <SectionHeading
             eyebrow="Services"
             title="Ce que je peux faire pour vous"
-            intro="Trois façons de travailler ensemble, avec des tarifs clairs et un devis gratuit pour chaque projet."
+            intro="Trois façons de travailler ensemble, avec des tarifs clairs, une maquette et un devis gratuits pour chaque projet."
           />
         </Reveal>
         <Stagger className="mt-16 grid gap-6 md:grid-cols-3">

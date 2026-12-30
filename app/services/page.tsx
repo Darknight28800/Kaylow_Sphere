@@ -10,7 +10,7 @@ import { pageMetadata } from '@/lib/seo';
 export const metadata = pageMetadata({
   title: 'Services',
   description:
-    'Sites vitrines, applications web sur mesure et maintenance en Eure-et-Loir. Tarifs clairs, devis gratuit pour chaque projet.',
+    'Sites vitrines, applications web sur mesure et maintenance en Eure-et-Loir. Tarifs clairs, maquette et devis gratuits pour chaque projet.',
   path: '/services',
 });
 
@@ -20,7 +20,7 @@ export default function ServicesPage() {
       <PageHeader
         eyebrow="Services"
         title="Sites, applications et suivi technique"
-        intro="Chaque projet est différent : vous m'exposez votre besoin, je vous réponds avec une proposition claire. Les prix de départ sont sur la page Tarifs."
+        intro="Chaque projet est différent : vous m'exposez votre besoin, je vous prépare une maquette gratuite, puis un devis clair. Les prix de départ sont sur la page Tarifs."
       />
 
       <Section>

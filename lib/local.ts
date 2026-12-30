@@ -25,11 +25,11 @@ export interface City {
 const commonFaq = (at: string): FaqItem[] => [
   {
     q: `Combien coûte un site internet ${at} ?`,
-    a: 'Le prix dépend du nombre de pages et des fonctionnalités. Toutes les formules sont détaillées sur la page Tarifs. Le devis est gratuit et fixe une fois validé.',
+    a: 'Le prix dépend du nombre de pages et des fonctionnalités. Toutes les formules sont détaillées sur la page Tarifs. La maquette et le devis sont gratuits, et le prix ne bouge plus une fois le devis validé.',
   },
   {
     q: 'En combien de temps mon site peut-il être en ligne ?',
-    a: 'Environ une semaine pour un site d’une page, deux à trois semaines pour un site vitrine, à partir du moment où j’ai vos textes et vos photos (je peux vous aider à les préparer).',
+    a: 'Environ une semaine pour un site d’une page, deux à trois semaines pour un site vitrine, une fois le devis validé et vos textes et photos reçus (je peux vous aider à les préparer).',
   },
 ];
 

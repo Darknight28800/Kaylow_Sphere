@@ -27,7 +27,7 @@ export interface Trade {
 
 const delayFaq: FaqItem = {
   q: 'En combien de temps mon site peut-il être en ligne ?',
-  a: 'Environ une semaine pour un site d’une page, deux à trois semaines pour un site vitrine, à partir du moment où j’ai vos textes et vos photos. Je peux vous aider à les préparer.',
+  a: 'Environ une semaine pour un site d’une page, deux à trois semaines pour un site vitrine, une fois le devis validé et vos textes et photos reçus. Je peux vous aider à les préparer.',
 };
 
 export const trades: Trade[] = [
@@ -98,7 +98,7 @@ export const trades: Trade[] = [
     features: [
       {
         title: 'Prise de rendez-vous en ligne',
-        text: 'Le client choisit sa prestation et sa disponibilité ; vous recevez une demande complète, prête à confirmer.',
+        text: 'Le client choisit sa prestation et sa disponibilité ; vous recevez une demande complète, prête à confirmer. En option, chiffrée dans votre devis.',
       },
       {
         title: 'Prestations expliquées simplement',
@@ -117,7 +117,7 @@ export const trades: Trade[] = [
     faq: [
       {
         q: 'La prise de rendez-vous en ligne remplace-t-elle mon agenda ?',
-        a: 'Elle s’adapte à votre façon de travailler : simple demande de créneau que vous confirmez, ou agenda synchronisé si vous en utilisez déjà un.',
+        a: 'Elle s’adapte à votre façon de travailler : simple demande de créneau que vous confirmez, ou réservation reliée à votre agenda si vous en utilisez déjà un. C’est une option, dont le prix est indiqué sur la page Tarifs.',
       },
       {
         q: 'Puis-je mettre à jour mes disponibilités moi-même ?',
@@ -154,7 +154,7 @@ export const trades: Trade[] = [
       },
       {
         title: 'Réservation ou commande',
-        text: 'Selon votre activité : réservation de table, prise de rendez-vous, commande à retirer en boutique.',
+        text: 'Selon votre activité : réservation de table, prise de rendez-vous, commande à retirer en boutique. En option, chiffrée dans votre devis.',
       },
       {
         title: 'Accès et itinéraire',
