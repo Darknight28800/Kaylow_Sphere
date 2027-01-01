@@ -28,9 +28,12 @@ export default function SiteGalaxy() {
   return (
     <>
       <BigBang mode="galaxy" />
-      {READING.test(pathname) && (
-        <div aria-hidden="true" className="pointer-events-none fixed inset-0 -z-[5] bg-navy/75" />
-      )}
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-0 -z-[5] ${
+          READING.test(pathname) ? 'bg-navy/75' : 'bg-navy/65 md:bg-navy/40'
+        }`}
+      />
     </>
   );
 }

@@ -12,7 +12,8 @@ import BigBang from '@/components/BigBang';
 import ProcessSteps, { type ProcessStep } from '@/components/ProcessSteps';
 import { ProjectThumb, isPortrait } from '@/components/ProjectMedia';
 import { Section, SectionHeading } from '@/components/Section';
-import { projects, services, site } from '@/lib/site';
+import { activities } from '@/lib/activities';
+import { projects, site } from '@/lib/site';
 import type { Metadata } from 'next';
 
 // URL canonique de l'accueil : sans elle, Google voyait www.kaylowsphere.com et kaylowsphere.com comme deux pages
@@ -87,7 +88,7 @@ export default function HomePage() {
                       className="h-px w-12 bg-gradient-to-r from-transparent to-accent"
                       aria-hidden="true"
                     />
-                    <span>{site.role}</span>
+                    <span>{site.roleFull}</span>
                     <span
                       className="h-px w-12 bg-gradient-to-r from-accent to-transparent"
                       aria-hidden="true"
@@ -97,7 +98,7 @@ export default function HomePage() {
                 <HeroTitle />
                 <StaggerItem>
                   <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/70">
-                    Je suis {site.legalName}, {site.role.toLowerCase()}. J&apos;accompagne
+                    Je suis {site.legalName}, {site.roleFull.toLowerCase()}. J&apos;accompagne
                     indépendants, artisans et petites structures dans la conception de leur site ou
                     de leur application — de la première maquette à la mise en production.
                   </p>
@@ -159,27 +160,34 @@ export default function HomePage() {
         <Reveal>
           <SectionHeading
             eyebrow="Services"
-            title="Ce que je peux faire pour vous"
-            intro="Trois façons de travailler ensemble, avec des tarifs clairs, une maquette et un devis gratuits pour chaque projet."
+            title="De quoi avez-vous besoin ?"
+            intro="Quatre activités, une seule personne à appeler. Le premier échange, la maquette et le devis sont gratuits."
           />
         </Reveal>
-        <Stagger className="mt-16 grid gap-6 md:grid-cols-3">
-          {services.map((s) => (
-            <StaggerItem
-              key={s.key}
-              as="article"
-              hover
-              className="glass-panel glass-sheen h-full pt-8"
-            >
-              <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
-                <Icon name={s.icon} className="h-5 w-5" />
-              </span>
-              <h3 className="mt-5 text-lg">{s.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-white/65">{s.short}</p>
-              <Link href={`/services#${s.key}`} className="link-arrow mt-6">
-                Détail
-                <Icon name="arrow-right" className="h-3.5 w-3.5" />
-              </Link>
+        <Stagger className="mt-12 grid gap-6 sm:grid-cols-2">
+          {activities.map((a) => (
+            <StaggerItem key={a.key} as="article" hover className="glass-panel glass-sheen h-full">
+              <div className="flex items-center gap-3">
+                <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
+                  <Icon name={a.icon} className="h-5 w-5" />
+                </span>
+                <span className="text-sm text-white/60">{a.brand}</span>
+              </div>
+              <h3 className="mt-5 text-xl">
+                <Link
+                  href={a.path}
+                  className="after:absolute after:inset-0 after:rounded-[inherit] after:content-['']"
+                >
+                  {a.name}
+                </Link>
+              </h3>
+              <p className="mt-2 leading-relaxed text-white/70">{a.short}</p>
+              <p className="mt-5">
+                <span className="link-arrow">
+                  En savoir plus
+                  <Icon name="arrow-right" className="h-3.5 w-3.5" />
+                </span>
+              </p>
             </StaggerItem>
           ))}
         </Stagger>
@@ -191,9 +199,9 @@ export default function HomePage() {
         <Reveal>
           <div className="flex flex-wrap items-end justify-between gap-6">
             <SectionHeading
-              eyebrow="Portfolio"
-              title="Quelques réalisations"
-              intro="Des projets clients et des produits que je développe et maintiens moi-même."
+              eyebrow="Réalisations"
+              title="Des projets que vous pouvez voir"
+              intro="Un site d'artisan en ligne, un logiciel disponible et un projet en cours."
               tone="mist"
             />
             <Link href="/portfolio" className="link-arrow hidden text-brand sm:inline-flex">

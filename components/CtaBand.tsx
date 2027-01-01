@@ -5,11 +5,13 @@ import { site } from '@/lib/site';
 interface CtaBandProps {
   title?: string;
   text?: string;
+  contactHref?: string;
 }
 
 export default function CtaBand({
   title = 'Un projet en tête ?',
   text = 'Parlons-en. Décrivez-moi votre besoin en quelques lignes, je vous réponds sous 48 h ouvrées avec un premier avis et les prochaines étapes.',
+  contactHref = '/contact',
 }: CtaBandProps) {
   return (
     <section className="relative overflow-hidden border-t border-white/10 py-20 sm:py-28">
@@ -35,7 +37,7 @@ export default function CtaBand({
               </h2>
               <p className="mt-5 text-lg leading-relaxed text-white/70">{text}</p>
               <div className="mt-8 flex flex-wrap justify-center gap-3 lg:justify-start">
-                <Link href="/contact" className="btn-primary">
+                <Link href={contactHref} className="btn-primary">
                   Demander un devis
                   <Icon name="arrow-right" className="h-4 w-4" />
                 </Link>

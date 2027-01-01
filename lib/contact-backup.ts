@@ -39,6 +39,8 @@ export async function saveContact(data: ContactPayload): Promise<string | null> 
       `Référence    : ${data.ref ?? '—'}`,
       `Nom          : ${data.name}`,
       `E-mail       : ${data.email}`,
+      `Téléphone    : ${data.phone || 'Non communiqué'}`,
+      `Métier       : ${data.trade || 'Non précisé'}`,
       `Type projet  : ${data.projectType ?? 'Non précisé'}`,
       `Reçu le      : ${now.toLocaleString('fr-FR', { timeZone: 'Europe/Paris' })}`,
       '',

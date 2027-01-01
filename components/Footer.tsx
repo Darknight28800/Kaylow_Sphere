@@ -4,7 +4,17 @@ import Logo from './Logo';
 import Icon from './Icon';
 import { cities } from '@/lib/local';
 import { trades } from '@/lib/trades';
-import { nav, partner, site } from '@/lib/site';
+import { activities } from '@/lib/activities';
+import { partner, site } from '@/lib/site';
+
+const footerNav = [
+  { label: 'Réalisations', to: '/portfolio' },
+  { label: 'Tarifs', to: '/tarifs' },
+  { label: 'À propos', to: '/a-propos' },
+  { label: 'Contact', to: '/contact' },
+  { label: 'Audit gratuit', to: '/audit-gratuit' },
+  { label: 'Blog', to: '/blog' },
+];
 
 const colLabel = 'font-mono text-xs uppercase tracking-[0.2em] text-white/60';
 
@@ -12,9 +22,9 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-white/10">
+    <footer className="relative border-t border-white/10 bg-navy/85">
       <div className="container-page py-14">
-        <div className="grid gap-10 text-center md:grid-cols-[1.5fr_1fr_1fr] md:text-left">
+        <div className="grid gap-10 text-center md:grid-cols-[1.3fr_1fr_1fr_1.1fr] md:text-left">
           <div>
             <Logo />
             <p className="mx-auto mt-5 max-w-sm text-sm text-white/60 md:mx-0">{site.baseline}</p>
@@ -25,10 +35,23 @@ export default function Footer() {
             </p>
           </div>
 
+          <nav aria-label="Pied de page — activités">
+            <h2 className={colLabel}>Activités</h2>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              {activities.map((a) => (
+                <li key={a.key}>
+                  <Link href={a.path} className="text-white/60 transition-colors hover:text-accent">
+                    {a.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
           <nav aria-label="Pied de page — navigation">
             <h2 className={colLabel}>Navigation</h2>
             <ul className="mt-4 space-y-2.5 text-sm">
-              {nav.map((item) => (
+              {footerNav.map((item) => (
                 <li key={item.to}>
                   <Link
                     href={item.to}

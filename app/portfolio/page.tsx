@@ -5,27 +5,38 @@ import PageHeader from '@/components/PageHeader';
 import { Stagger, StaggerItem } from '@/components/Stagger';
 import { ProjectThumb } from '@/components/ProjectMedia';
 import { Section } from '@/components/Section';
-import { projects, site } from '@/lib/site';
+import { projects, site, type Project } from '@/lib/site';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
-  title: 'Portfolio',
+  title: 'Réalisations',
   description: `Réalisations ${site.name} : Maintenance Ramonage Services, FacturePro, Nexus, Trouve Ton Artisan. Projets clients et produits développés en propre.`,
   path: '/portfolio',
 });
+
+const KIND_STYLE: Record<Project['kind'], string> = {
+  'Site client': 'border-accent/50 bg-accent/15 text-white',
+  'Produit disponible': 'border-emerald-400/50 bg-emerald-400/10 text-emerald-200',
+  Démonstration: 'border-white/25 text-white/80',
+  'En cours': 'border-amber-300/50 bg-amber-300/10 text-amber-100',
+};
+
+// Les projets en ligne d'abord.
+const ORDER: Project['kind'][] = ['Site client', 'Produit disponible', 'Démonstration', 'En cours'];
+const sorted = [...projects].sort((a, b) => ORDER.indexOf(a.kind) - ORDER.indexOf(b.kind));
 
 export default function PortfolioPage() {
   return (
     <>
       <PageHeader
-        eyebrow="Portfolio"
-        title="Réalisations"
-        intro="Des projets menés pour des clients et des produits que je développe et maintiens moi-même."
+        eyebrow="Réalisations"
+        title="Ce que j'ai construit"
+        intro="Chaque projet indique ce qu'il est : un site client, un produit disponible, une démonstration ou un projet en cours."
       />
 
       <Section>
         <Stagger className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          {projects.map((p) => (
+          {sorted.map((p) => (
             <StaggerItem key={p.slug} hover className="h-full">
               {/* Carte entière cliquable (lien étiré sur le titre) ; « Voir le site » passe au-dessus */}
               <div className="glass-panel group relative flex h-full flex-col">
@@ -44,11 +55,11 @@ export default function PortfolioPage() {
                       {p.type}
                     </p>
                   </div>
-                  {p.status && (
-                    <span className="shrink-0 rounded-md border border-white/15 px-2 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/55">
-                      {p.status}
-                    </span>
-                  )}
+                  <span
+                    className={`shrink-0 rounded-full border px-2.5 py-1 text-xs font-medium ${KIND_STYLE[p.kind]}`}
+                  >
+                    {p.kind}
+                  </span>
                 </div>
                 <p className="mt-4 text-sm text-white/70">{p.tagline}</p>
                 <p className="mt-auto pt-5 font-mono text-xs text-neutraltxt">

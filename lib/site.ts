@@ -5,7 +5,9 @@
 export const site = {
   name: 'Kaylow Sphere',
   legalName: 'David ANTOINA',
-  role: 'Développeur web et web mobile fullstack',
+  role: 'Développeur web',
+  /** Libellé complet, en tête de l'accueil. */
+  roleFull: 'Développeur web et web mobile fullstack',
   baseline: 'Kaylow Sphere, le centre de gravité de votre projet web',
   // Domaine officiel (anciennement sphereweb-dev.com, avant ça sphere-web.com).
   url: 'https://kaylowsphere.com',
@@ -44,70 +46,6 @@ export const partner = {
   emailHref: 'renaud.vaillant@xn--artnumrique-gbb.fr',
 } as const;
 
-export type ServiceKey = 'sites-vitrines' | 'applications-sur-mesure' | 'maintenance';
-
-export interface Service {
-  key: ServiceKey;
-  title: string;
-  short: string;
-  description: string;
-  points: string[];
-  icon: 'window' | 'code' | 'shield';
-}
-
-export const services: Service[] = [
-  {
-    key: 'sites-vitrines',
-    title: 'Sites vitrines',
-    short:
-      'Sites vitrines responsives et rapides, optimisés pour le référencement naturel dès la mise en ligne.',
-    description:
-      "Je conçois et développe des sites vitrines sur mesure : une présence en ligne claire, rapide à charger et pensée mobile d'abord. Le référencement naturel de base est intégré dès la livraison — titres, descriptions, structure des contenus et sitemap.",
-    points: [
-      "Maquette gratuite de la page d'accueil, à valider avant le devis",
-      'Design sur mesure, fidèle à votre identité',
-      'Responsive, testé mobile en priorité',
-      'Temps de chargement optimisés (images compressées, chargement différé)',
-      'SEO de base : balises title/description, structure Hn, sitemap.xml',
-      'Conformité RGPD (mentions légales, consentement)',
-    ],
-    icon: 'window',
-  },
-  {
-    key: 'applications-sur-mesure',
-    title: 'Applications web sur mesure',
-    short:
-      'Applications métier full-stack (React, Node.js/Express), du MVP jusqu’à la mise en production.',
-    description:
-      "Vous avez un besoin métier qu'aucun outil du marché ne couvre ? Je développe l'application de A à Z : cadrage, maquettes, développement front et back, mise en production. Je privilégie une première version utile rapidement (MVP), puis on itère.",
-    points: [
-      "Maquette gratuite de l'écran principal, à valider avant le devis",
-      'Cadrage du besoin et priorisation des fonctionnalités',
-      'Front-end React, back-end Node.js / Express',
-      'Base de données et API sur mesure',
-      'Livraison progressive : un MVP utilisable, puis des itérations',
-      'Mise en production et accompagnement au démarrage',
-    ],
-    icon: 'code',
-  },
-  {
-    key: 'maintenance',
-    title: 'Maintenance & évolutions',
-    short:
-      'Suivi technique après la mise en ligne : corrections, mises à jour de sécurité, ajout de fonctionnalités.',
-    description:
-      'Un site ou une application, ça vit. Je reste disponible après la livraison pour corriger, mettre à jour et faire évoluer votre outil au rythme de votre activité — sans que vous ayez à devenir technique.',
-    points: [
-      'Corrections de bugs et ajustements',
-      'Mises à jour de sécurité et de dépendances',
-      'Ajout de nouvelles fonctionnalités',
-      'Surveillance de la disponibilité et des performances',
-      'Interlocuteur unique, réponses en français clair',
-    ],
-    icon: 'shield',
-  },
-];
-
 export interface ProjectImage {
   /** Chemin depuis /public — déposer les fichiers dans public/portfolio/<slug>/. */
   src: string;
@@ -119,6 +57,8 @@ export interface ProjectImage {
 
 export interface Project {
   slug: string;
+  /** Nature du projet, affichée sur la page Réalisations. */
+  kind: 'Site client' | 'Produit disponible' | 'Démonstration' | 'En cours';
   name: string;
   tagline: string;
   stack: string[];
@@ -141,6 +81,7 @@ export interface Project {
 export const projects: Project[] = [
   {
     slug: 'trouve-ton-artisan',
+    kind: 'Démonstration',
     name: 'Trouve Ton Artisan (TTA)',
     tagline: "Projet de démonstration : un annuaire d'artisans.",
     stack: ['React', 'Node.js', 'Express'],
@@ -164,6 +105,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'maintenance-ramonage-services',
+    kind: 'Site client',
     url: 'https://www.ramonage-idf.fr/',
     name: 'Maintenance Ramonage Services',
     tagline: "Site vitrine d'un artisan ramoneur, avec prise de rendez-vous en ligne.",
@@ -189,6 +131,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'tpak',
+    kind: 'Démonstration',
     name: 'Touche Pas Au Klaxon (TPAK)',
     tagline: 'Application de covoiturage.',
     stack: ['PHP', 'MVC'],
@@ -205,6 +148,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'gdf',
+    kind: 'Produit disponible',
     url: 'https://facturepro.kaylowsphere.com/',
     name: 'FacturePro',
     tagline:
@@ -231,6 +175,7 @@ export const projects: Project[] = [
   },
   {
     slug: 'nexus',
+    kind: 'En cours',
     name: 'Nexus',
     tagline:
       'Application mobile d’histoires originales à lire et à écouter, avec un studio de création IA.',
@@ -264,14 +209,9 @@ export interface NavItem {
 }
 
 export const nav: NavItem[] = [
-  // `label` = texte affiché (le header le met en minuscules).
-  // `to`    = URL de la page — NE PAS toucher sauf si le dossier de `app/` est renommé.
-  { label: 'Accueil', to: '/' },
   { label: 'Services', to: '/services' },
+  { label: 'Réalisations', to: '/portfolio' },
   { label: 'Tarifs', to: '/tarifs' },
-  { label: 'Portfolio', to: '/portfolio' },
-  { label: 'Audit gratuit', to: '/audit-gratuit' },
-  { label: 'Blog', to: '/blog' },
   { label: 'À propos', to: '/a-propos' },
   { label: 'Contact', to: '/contact' },
 ];

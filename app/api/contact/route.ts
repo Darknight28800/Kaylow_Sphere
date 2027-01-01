@@ -19,6 +19,8 @@ const schema = z.object({
     .trim()
     .email('Adresse e-mail invalide')
     .max(180),
+  phone: z.string().trim().max(30, 'Numéro de téléphone trop long').optional(),
+  trade: z.string().trim().max(120, 'Métier : 120 caractères maximum').optional(),
   projectType: z.string().trim().max(80).optional(),
   message: z
     .string(required('Écrivez votre message'))
@@ -31,7 +33,9 @@ const schema = z.object({
     .regex(/^KS-[A-Z0-9]{4}$/)
     .optional()
     .catch(undefined),
-  company: z.string().max(0).optional(), // honeypot : doit rester vide
+  // Champ anti-robot masqué. Nom neutre : « company » pouvait être rempli par le
+  // navigateur du visiteur, et sa demande était perdue.
+  control: z.string().max(200).nullish(),
 });
 
 // 5 envois / 15 min / visiteur, et un plafond global (toutes IP confondues)
@@ -66,8 +70,8 @@ export async function POST(request: Request) {
     );
   }
 
-  // Honeypot rempli → on répond OK sans rien envoyer.
-  if (parsed.data.company) {
+  // Champ anti-robot rempli → on répond OK sans rien envoyer.
+  if (parsed.data.control) {
     return NextResponse.json({ ok: true });
   }
 

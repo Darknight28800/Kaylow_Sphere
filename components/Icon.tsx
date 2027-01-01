@@ -12,7 +12,9 @@ interface IconProps {
     | 'external'
     | 'phone'
     | 'star'
-    | 'users';
+    | 'users'
+    | 'bolt'
+    | 'cloud';
   className?: string;
 }
 
@@ -54,6 +56,8 @@ const paths: Record<IconProps['name'], ReactElement> = {
       <circle cx="12" cy="10" r="2.5" />
     </>
   ),
+  bolt: <path d="M13 3 5 14h6l-1 7 8-11h-6l1-7Z" />,
+  cloud: <path d="M7 19a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9.5a4.8 4.8 0 0 1-.5 9.5H7Z" />,
   check: <path d="m5 12 4.5 4.5L19 7" />,
   phone: (
     <path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />

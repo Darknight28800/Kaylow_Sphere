@@ -1,4 +1,5 @@
 import type { MetadataRoute } from 'next';
+import { activities } from '@/lib/activities';
 import { posts } from '@/lib/blog';
 import { cities } from '@/lib/local';
 import { projects, site } from '@/lib/site';
@@ -14,12 +15,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: `${site.url}/portfolio`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
     { url: `${site.url}/avis`, lastModified, changeFrequency: 'yearly', priority: 0.4 },
     { url: `${site.url}/audit-gratuit`, lastModified, changeFrequency: 'monthly', priority: 0.9 },
-    {
-      url: `${site.url}/creation-site-internet`,
+    ...activities.map((a) => ({
+      url: `${site.url}${a.path}`,
       lastModified,
-      changeFrequency: 'monthly',
+      changeFrequency: 'monthly' as const,
       priority: 0.8,
-    },
+    })),
     { url: `${site.url}/site-internet`, lastModified, changeFrequency: 'monthly', priority: 0.8 },
     ...trades.map((t) => ({
       url: `${site.url}/site-internet/${t.slug}`,

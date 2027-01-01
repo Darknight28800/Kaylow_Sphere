@@ -50,7 +50,7 @@ export default function ReviewForm() {
           rating,
           text: data.get('text'),
           consent: true,
-          company: data.get('company'),
+          control: data.get('ks_control'),
         }),
       });
       if (!res.ok) {
@@ -185,8 +185,7 @@ export default function ReviewForm() {
 
         {/* Honeypot — masqué aux humains */}
         <div aria-hidden="true" className="hidden">
-          <label htmlFor="company">Société</label>
-          <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+          <input name="ks_control" type="text" tabIndex={-1} autoComplete="off" />
         </div>
 
         <label className="flex items-start gap-3 text-sm text-white/70">

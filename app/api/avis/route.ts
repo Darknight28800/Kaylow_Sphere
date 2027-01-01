@@ -31,7 +31,9 @@ const schema = z.object({
   consent: z.literal(true, {
     error: 'Merci d’accepter la publication de votre avis.',
   }),
-  company: z.string().max(0).optional(), // honeypot : doit rester vide
+  // Champ anti-robot masqué. Nom neutre : « company » pouvait être rempli par le
+  // navigateur du visiteur, et sa demande était perdue.
+  control: z.string().max(200).nullish(),
 });
 
 // Un avis se dépose rarement : quotas plus serrés que le formulaire de contact.
@@ -67,7 +69,7 @@ export async function POST(request: Request) {
   }
 
   // Honeypot rempli → on répond OK sans rien envoyer.
-  if (parsed.data.company) {
+  if (parsed.data.control) {
     return NextResponse.json({ ok: true });
   }
 

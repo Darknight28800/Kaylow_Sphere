@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { cities } from './local';
-import { services, site } from './site';
+import { activities } from './activities';
+import { site } from './site';
 
 const BASE_URL = site.url;
 
@@ -76,13 +77,13 @@ export function structuredData() {
         hasOfferCatalog: {
           '@type': 'OfferCatalog',
           name: 'Services',
-          itemListElement: services.map((s) => ({
+          itemListElement: activities.map((a) => ({
             '@type': 'Offer',
             itemOffered: {
               '@type': 'Service',
-              name: s.title,
-              description: s.short,
-              url: `${BASE_URL}/services#${s.key}`,
+              name: a.name,
+              description: a.short,
+              url: `${BASE_URL}${a.path}`,
             },
           })),
         },

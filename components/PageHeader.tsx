@@ -19,7 +19,7 @@ export default function PageHeader({ eyebrow, title, intro, children }: PageHead
     <header className="section-navy relative overflow-hidden border-b border-white/10 bg-navy">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 aura opacity-80" />
 
-      <div className="container-page relative z-10 py-20 sm:py-28 lg:py-32">
+      <div className="container-page relative z-10 py-14 sm:py-24 lg:py-28">
         <Reveal>
           <p className="eyebrow mb-6">
             <span
@@ -28,7 +28,7 @@ export default function PageHeader({ eyebrow, title, intro, children }: PageHead
             />
             <span>{eyebrow}</span>
           </p>
-          <h1 className="font-heading text-[clamp(2.6rem,6vw,4.75rem)] font-bold leading-[1.0] tracking-[-0.04em]">
+          <h1 className="font-heading max-w-4xl text-[clamp(2.2rem,5vw,4rem)] font-bold leading-[1.05] tracking-[-0.04em]">
             {title}
           </h1>
           {intro && <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/70">{intro}</p>}

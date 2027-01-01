@@ -9,44 +9,43 @@ import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'À propos',
-  description: `${site.legalName}, développeur freelance fullstack en ${site.location}. Parcours, méthode de travail et valeurs derrière ${site.name}.`,
+  description: `${site.legalName}, développeur web en ${site.location}. Son parcours et ses engagements envers les clients de ${site.name}.`,
   path: '/a-propos',
 });
 
 const values: [string, string][] = [
-  ['Tech sobre', "Je vais à l'essentiel : des choix techniques justifiés, sans surcouche inutile."],
-  [
-    'Pédagogue',
-    'Je vous explique simplement ce que je fais et pourquoi, pour que vous restiez décisionnaire.',
-  ],
-  ['Fiable', "Je m'engage sur un périmètre et un calendrier, et je livre par étapes vérifiables."],
+  ['Un prix fixe', 'Le montant du devis ne change pas sans votre accord écrit.'],
+  ['Un site à vous', 'Nom de domaine à votre nom et site remis à la livraison.'],
+  ['Des mots simples', 'Je vous explique ce que je fais, sans jargon.'],
 ];
 
 export default function AboutPage() {
   return (
     <>
-      <PageHeader eyebrow="À propos" title={`${site.legalName}, derrière ${site.name}`} />
+      <PageHeader
+        eyebrow="À propos"
+        title="Vous parlez à la personne qui fait le travail"
+        intro="Je suis David Antoina, fondateur de Kaylow Sphere, en Eure-et-Loir."
+      />
 
       <Section>
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr] lg:items-start">
           <div>
             <div className="space-y-5 text-lg leading-relaxed text-white/70">
               <p>
-                Après une reconversion motivée par la volonté de gagner en liberté et en autonomie,
-                j&apos;ai suivi une formation en développement web pour transformer cette envie en
-                compétence concrète.
+                J&apos;ai changé de métier pour gagner en liberté et en autonomie, et pour faire un
+                travail qui a du sens. Après une formation en développement web, j&apos;ai créé
+                Kaylow Sphere pour les artisans et les petites entreprises.
               </p>
               <p>
-                Aujourd&apos;hui développeur freelance fullstack, j&apos;accompagne indépendants,
-                artisans et petites structures dans la conception de leur site ou de leur
-                application, de la première maquette à la mise en production — avec la même exigence
-                que celle qui m&apos;a poussé à changer de voie : faire un travail qui a du sens, et
-                le faire bien.
+                Je travaille seul, et je le dis. Vous n&apos;aurez ni commercial ni standard : celui
+                qui vous répond est celui qui construit votre site. Je m&apos;aide d&apos;outils
+                modernes, dont l&apos;intelligence artificielle, et je relis et teste ce que je
+                livre.
               </p>
               <p>
-                {site.name} est la marque sous laquelle j&apos;exerce cette activité, en
-                micro-entreprise. Ce site est ma vitrine officielle, indépendante des plateformes
-                freelance sur lesquelles on peut aussi me trouver.
+                Je prends peu de projets à la fois. Si votre demande n&apos;est pas pour moi, je
+                vous le dis dès le premier échange.
               </p>
             </div>
           </div>
@@ -67,12 +66,6 @@ export default function AboutPage() {
                 <dd className="mt-0.5 text-white/85">{site.location}</dd>
               </div>
               <div>
-                <dt className="text-white/60">Stack principale</dt>
-                <dd className="mt-0.5 font-mono text-xs text-white/85">
-                  React · Node.js · Express · TypeScript
-                </dd>
-              </div>
-              <div>
                 <dt className="text-white/60">Contact</dt>
                 <dd className="mt-0.5">
                   <a href={`mailto:${site.email}`} className="link-accent break-all">
@@ -87,7 +80,7 @@ export default function AboutPage() {
 
       <Section tone="panel" className="border-y border-white/10">
         <Reveal>
-          <SectionHeading eyebrow="Méthode" title="Comment je travaille" />
+          <SectionHeading title="Ce que je vous garantis" />
         </Reveal>
         <Stagger className="mt-12 grid gap-5 md:grid-cols-3">
           {values.map(([title, desc]) => (

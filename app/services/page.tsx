@@ -4,13 +4,13 @@ import CtaBand from '@/components/CtaBand';
 import PageHeader from '@/components/PageHeader';
 import { Stagger, StaggerItem } from '@/components/Stagger';
 import { Section } from '@/components/Section';
-import { services } from '@/lib/site';
+import { activities } from '@/lib/activities';
 import { pageMetadata } from '@/lib/seo';
 
 export const metadata = pageMetadata({
   title: 'Services',
   description:
-    'Sites vitrines, applications web sur mesure et maintenance en Eure-et-Loir. Tarifs clairs, maquette et devis gratuits pour chaque projet.',
+    'Sites internet, applications métiers, automatisation et logiciels par abonnement, en Eure-et-Loir et à distance. Maquette et devis gratuits.',
   path: '/services',
 });
 
@@ -19,42 +19,58 @@ export default function ServicesPage() {
     <>
       <PageHeader
         eyebrow="Services"
-        title="Sites, applications et suivi technique"
-        intro="Chaque projet est différent : vous m'exposez votre besoin, je vous prépare une maquette gratuite, puis un devis clair. Les prix de départ sont sur la page Tarifs."
+        title="Un site, un outil, ou les deux"
+        intro="Partez de votre besoin. Si une solution plus simple existe, je vous le dis."
       />
 
       <Section>
-        <Stagger className="space-y-6" gap={0.12}>
-          {services.map((s, i) => (
+        <Stagger className="space-y-5" gap={0.08}>
+          {activities.map((a) => (
             <StaggerItem
-              key={s.key}
+              key={a.key}
               as="article"
-              id={s.key}
-              className="glass-panel glass-sheen grid scroll-mt-24 gap-8 p-7 sm:p-9 lg:grid-cols-[1fr_1.25fr]"
+              hover
+              className="glass-panel grid gap-6 p-7 sm:p-9 lg:grid-cols-[1.3fr_1fr_auto] lg:items-center"
             >
               <div>
-                <div className="flex items-center gap-3">
-                  <span className="inline-flex h-11 w-11 items-center justify-center rounded-xl border border-accent/25 bg-accent/10 text-accent">
-                    <Icon name={s.icon} className="h-5 w-5" />
-                  </span>
-                  <span className="font-mono text-xs tracking-widest text-white/55">
-                    {String(i + 1).padStart(2, '0')} / {String(services.length).padStart(2, '0')}
-                  </span>
-                </div>
-                <h2 className="mt-5 text-2xl">{s.title}</h2>
-                <p className="mt-4 prose-light">{s.description}</p>
+                <p className="flex items-center gap-3 text-sm text-white/60">
+                  <Icon name={a.icon} className="h-5 w-5 text-accent" />
+                  {a.brand}
+                </p>
+                <h2 className="mt-3 text-2xl">
+                  <Link
+                    href={a.path}
+                    className="after:absolute after:inset-0 after:rounded-[inherit] after:content-['']"
+                  >
+                    {a.name}
+                  </Link>
+                </h2>
+                <p className="mt-2 text-white/70">{a.short}</p>
               </div>
-              <ul className="grid gap-3 self-start rounded-xl border border-white/10 bg-white/[0.03] p-5">
-                {s.points.map((point) => (
-                  <li key={point} className="flex gap-3 text-sm text-white/75">
+              <ul className="space-y-2 text-sm text-white/75">
+                {a.deliverables.slice(0, 3).map(([t]) => (
+                  <li key={t} className="flex gap-2.5">
                     <Icon name="check" className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                    <span>{point}</span>
+                    {t}
                   </li>
                 ))}
               </ul>
+              <p className="lg:text-right">
+                <span className="link-arrow mt-2">
+                  En savoir plus
+                  <Icon name="arrow-right" className="h-3.5 w-3.5" />
+                </span>
+              </p>
             </StaggerItem>
           ))}
         </Stagger>
+        <p id="maintenance" className="mt-8 scroll-mt-24 text-white/70">
+          <strong className="text-white">Et après ?</strong> Le Suivi Sérénité surveille, sauvegarde
+          et met à jour votre site, avec une heure de modifications par mois.{' '}
+          <Link href="/tarifs" className="link-accent">
+            Voir les tarifs
+          </Link>
+        </p>
       </Section>
 
       <Section tone="panel" className="border-y border-white/10">

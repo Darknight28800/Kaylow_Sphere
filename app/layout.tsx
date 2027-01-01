@@ -52,10 +52,11 @@ export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
     // 30 a 60 caracteres, ville de l'activite comprise (audit SEO local du 24/10/2026).
-    default: `Création site internet Bonneval et Chartres — ${site.name}`,
+    default: `Site internet et outils pour artisans, Eure-et-Loir — ${site.name}`,
     template: `%s — ${site.name}`,
   },
-  description: `${site.baseline} Sites vitrines, applications web sur mesure et maintenance par ${site.legalName}, développeur web fullstack en ${site.location}.`,
+  description:
+    'Sites internet, outils métiers et automatisation pour artisans, entreprises du bâtiment et petites entreprises. Maquette gratuite avant le devis, un seul interlocuteur.',
   applicationName: site.name,
   authors: [{ name: site.legalName }],
   manifest: '/site.webmanifest',

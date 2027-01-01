@@ -29,7 +29,7 @@ export default function AuditForm() {
     const form = e.currentTarget;
     const data = new FormData(form);
 
-    if (data.get('company')) {
+    if (data.get('ks_control')) {
       setStatus('success');
       form.reset();
       return;
@@ -64,6 +64,7 @@ export default function AuditForm() {
           name: data.get('name'),
           email: data.get('email'),
           projectType: 'Audit gratuit',
+          control: data.get('ks_control'),
           message,
         }),
       });
@@ -180,8 +181,7 @@ export default function AuditForm() {
 
         {/* Honeypot — masqué aux humains */}
         <div aria-hidden="true" className="hidden">
-          <label htmlFor="company">Société</label>
-          <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+          <input name="ks_control" type="text" tabIndex={-1} autoComplete="off" />
         </div>
 
         <label className="flex items-start gap-3 text-sm text-white/70">

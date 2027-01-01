@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { useEffect, useState, type FormEvent } from 'react';
 import Icon from './Icon';
 import ReceiptPrinter, { type PrinterPhase, type Receipt } from './ReceiptPrinter';
 
@@ -12,18 +12,34 @@ function makeRef() {
 }
 
 const PROJECT_TYPES = [
-  'Site vitrine',
-  'Application web sur mesure',
+  'Création ou refonte de site',
+  'Application métier',
+  'Automatisation ou IA',
+  'Logiciel par abonnement',
   'Maquette seule',
-  'Maintenance / évolutions',
-  'Autre / je ne sais pas encore',
+  'Suivi ou modification de site',
+  'Je ne sais pas encore',
 ];
+
+/** /contact?besoin=web → besoin déjà choisi quand on vient d'une page d'activité. */
+const FROM_PAGE: Record<string, string> = {
+  web: PROJECT_TYPES[0],
+  solutions: PROJECT_TYPES[1],
+  automate: PROJECT_TYPES[2],
+  saas: PROJECT_TYPES[3],
+};
 
 export default function ContactForm() {
   const [status, setStatus] = useState<Status>('idle');
   const [errorMsg, setErrorMsg] = useState('');
   const [receipt, setReceipt] = useState<Receipt | null>(null);
   const [printed, setPrinted] = useState(false);
+  const [need, setNeed] = useState('');
+
+  useEffect(() => {
+    const from = new URLSearchParams(window.location.search).get('besoin');
+    if (from && FROM_PAGE[from]) setNeed(FROM_PAGE[from]);
+  }, []);
 
   async function handleSubmit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -33,12 +49,12 @@ export default function ContactForm() {
     const draft: Receipt = {
       ref: makeRef(),
       name: String(data.get('name') ?? '').trim(),
-      projectType: String(data.get('projectType') ?? ''),
+      projectType: String(data.get('projectType') || 'À préciser'),
       date: new Date(),
     };
 
     // Honeypot anti-spam : champ masqué, rempli uniquement par les robots.
-    if (data.get('company')) {
+    if (data.get('ks_control')) {
       setReceipt(draft);
       setStatus('success');
       form.reset();
@@ -62,8 +78,11 @@ export default function ContactForm() {
         body: JSON.stringify({
           name: data.get('name'),
           email: data.get('email'),
-          projectType: data.get('projectType'),
+          phone: data.get('phone'),
+          trade: data.get('trade'),
+          projectType: data.get('projectType') || undefined,
           ref: draft.ref,
+          control: data.get('ks_control'),
           message: data.get('message'),
         }),
       });
@@ -135,18 +154,22 @@ export default function ContactForm() {
               autoComplete="email"
               inputMode="email"
             />
+            <Field label="Téléphone" name="phone" type="tel" autoComplete="tel" inputMode="tel" />
+            <Field label="Votre métier" name="trade" placeholder="Plombier, association…" />
           </div>
 
           <div>
             <label htmlFor="projectType" className="mb-1.5 block text-sm font-medium text-white/80">
-              Type de projet
+              Votre besoin
             </label>
             <select
               id="projectType"
               name="projectType"
               className="w-full rounded-xl border border-white/15 bg-white/[0.03] px-3.5 py-2.5 text-sm text-white focus:border-accent"
-              defaultValue={PROJECT_TYPES[0]}
+              value={need}
+              onChange={(e) => setNeed(e.target.value)}
             >
+              <option value="">Choisissez…</option>
               {PROJECT_TYPES.map((t) => (
                 <option key={t} value={t}>
                   {t}
@@ -163,17 +186,16 @@ export default function ContactForm() {
               id="message"
               name="message"
               required
-              rows={6}
+              rows={4}
               minLength={10}
-              placeholder="Votre activité, l'objectif du projet, un délai éventuel, un lien de référence…"
+              placeholder="Ce qui vous manque aujourd'hui, en quelques mots. Un lien vers votre site si vous en avez un."
               className="w-full rounded-xl border border-white/15 bg-white/[0.03] px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 focus:border-accent"
             />
           </div>
 
           {/* Honeypot — masqué aux humains */}
           <div aria-hidden="true" className="hidden">
-            <label htmlFor="company">Société</label>
-            <input id="company" name="company" type="text" tabIndex={-1} autoComplete="off" />
+            <input name="ks_control" type="text" tabIndex={-1} autoComplete="off" />
           </div>
 
           <label className="flex items-start gap-3 text-sm text-white/70">
@@ -201,6 +223,9 @@ export default function ContactForm() {
             {status === 'sending' ? 'Envoi en cours…' : 'Envoyer ma demande'}
             {status !== 'sending' && <Icon name="arrow-right" className="h-4 w-4" />}
           </button>
+          <p className="text-center text-sm text-white/60">
+            Réponse sous 48 h ouvrées. Gratuit et sans engagement.
+          </p>
         </form>
       </div>
     </>
@@ -213,10 +238,19 @@ interface FieldProps {
   type?: string;
   required?: boolean;
   autoComplete?: string;
-  inputMode?: 'email' | 'text';
+  inputMode?: 'email' | 'text' | 'tel';
+  placeholder?: string;
 }
 
-function Field({ label, name, type = 'text', required, autoComplete, inputMode }: FieldProps) {
+function Field({
+  label,
+  name,
+  type = 'text',
+  required,
+  autoComplete,
+  inputMode,
+  placeholder,
+}: FieldProps) {
   return (
     <div>
       <label htmlFor={name} className="mb-1.5 block text-sm font-medium text-white/80">
@@ -229,6 +263,7 @@ function Field({ label, name, type = 'text', required, autoComplete, inputMode }
         required={required}
         autoComplete={autoComplete}
         inputMode={inputMode}
+        placeholder={placeholder}
         className="w-full rounded-xl border border-white/15 bg-white/[0.03] px-3.5 py-2.5 text-sm text-white placeholder:text-white/45 focus:border-accent"
       />
     </div>

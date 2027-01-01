@@ -1,10 +1,25 @@
 # Kaylow Sphere — Récapitulatif & reprise sur un autre poste
 
-> Document de passation. Généré le 2026-09-02, **mis à jour le 2026-10-18**.
+> Document de passation. Généré le 2026-09-02, **mis à jour le 2027-01-01**.
 > À transmettre à Claude Code sur l'autre PC pour reprendre le travail.
-> Commencer par la section **0 ter** (dernière session), puis **0 bis** et **0**, le reste décrit le socle.
+> Commencer par la section **0 quater** (dernière session), puis **0 ter**, **0 bis** et **0**, le reste décrit le socle.
 
 ---
+
+## 0 quater. Session du 01/01/2027 : refonte « quatre activités »
+
+Chaque élément a été choisi par David sur une comparaison avant/après.
+
+| Sujet | Où | Détail |
+|---|---|---|
+| **Quatre activités** | `lib/activities.ts` (contenu), `components/ActivityPage.tsx` (gabarit) | Kaylow Web `/creation-site-internet`, Solutions `/applications-metiers`, Automate `/automatisation-ia`, SaaS `/solutions-saas`. Remplace l'ancienne liste `services` de `lib/site.ts`. Sans prix : renvoi vers Tarifs. |
+| **Accueil, Services** | `app/page.tsx`, `app/services/page.tsx` | Cartes des quatre activités. **Le haut de l'accueil est conservé à l'identique** (titre « Le centre de gravité de votre projet web »), ainsi que l'animation d'arrivée et le Big Bang : choix de David, ne pas les remplacer. |
+| **Réalisations** | `lib/site.ts` (`kind`), `app/portfolio/page.tsx` | Étiquette par projet : site client, produit disponible, démonstration, en cours. Tous les projets sont gardés. |
+| **Formulaire de contact** | `components/ContactForm.tsx`, `app/api/contact/route.ts`, `lib/mailer.ts`, `lib/contact-backup.ts` | Téléphone et métier (facultatifs), besoin présélectionné par `/contact?besoin=web` (ou `solutions`, `automate`, `saas`). |
+| **Champ anti-robot** | les trois formulaires et leurs API | Renommé `ks_control` / `control` : l'ancien nom `company` pouvait être rempli par le navigateur, et la demande était perdue. |
+| **Lisibilité** | `components/SiteGalaxy.tsx`, `components/PageHeader.tsx`, `components/Footer.tsx` | Voile léger sur la galaxie des pages internes, en-têtes plus compacts, fond sombre du pied de page. |
+
+**Menu** (`components/Header.tsx`, `nav` dans `lib/site.ts`) : cinq entrées et un sous-menu des quatre activités. Audit gratuit et Blog sont dans le pied de page.
 
 ## 0 ter. Session du 19/10/2026 — À EXÉCUTER EN PREMIER sur l'autre PC
 

@@ -13,7 +13,7 @@ export const metadata = pageMetadata({
 export default function PrivacyPage() {
   return (
     <Section className="aura">
-      <LegalDoc title="Politique de confidentialité" updated="Décembre 2026">
+      <LegalDoc title="Politique de confidentialité" updated="Janvier 2027">
         <p>
           Cette politique décrit comment {site.legalName} («&nbsp;{site.name}&nbsp;») traite les
           données personnelles collectées sur {site.url}, conformément au Règlement général sur la
@@ -30,6 +30,7 @@ export default function PrivacyPage() {
         <ul>
           <li>Nom</li>
           <li>Adresse e-mail</li>
+          <li>Téléphone et métier (facultatifs)</li>
           <li>Type de projet et contenu du message</li>
           <li>Date et heure d&apos;envoi</li>
         </ul>

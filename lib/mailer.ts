@@ -6,6 +6,8 @@ const HOST = new URL(site.url).host;
 export interface ContactPayload {
   name: string;
   email: string;
+  phone?: string;
+  trade?: string;
   projectType?: string;
   message: string;
   /** Référence du ticket montré au visiteur (ex. KS-7F3K). */
@@ -53,7 +55,7 @@ function escapeHtml(str: string): string {
 
 /** Envoie le message du formulaire de contact vers la boîte Kaylow Sphere. */
 export async function sendContactEmail(data: ContactPayload) {
-  const { name, email, projectType = 'Non précisé', message, ref, meta = {} } = data;
+  const { name, email, phone, trade, projectType = 'Non précisé', message, ref, meta = {} } = data;
   const receivedAt = new Date().toLocaleString('fr-FR', { timeZone: 'Europe/Paris' });
 
   const from = process.env.MAIL_FROM || process.env.SMTP_USER || '';
@@ -65,6 +67,8 @@ export async function sendContactEmail(data: ContactPayload) {
     ref ? `Référence    : ${ref}` : null,
     `Nom          : ${name}`,
     `E-mail       : ${email}`,
+    phone ? `Téléphone    : ${phone}` : null,
+    trade ? `Métier       : ${trade}` : null,
     `Type projet  : ${projectType}`,
     `Reçu le      : ${receivedAt}`,
     meta.ip ? `IP           : ${meta.ip}` : null,
@@ -83,6 +87,8 @@ export async function sendContactEmail(data: ContactPayload) {
       ${ref ? `<tr><td style="padding:4px 12px 4px 0"><strong>Référence</strong></td><td>${escapeHtml(ref)}</td></tr>` : ''}
       <tr><td style="padding:4px 12px 4px 0"><strong>Nom</strong></td><td>${escapeHtml(name)}</td></tr>
       <tr><td style="padding:4px 12px 4px 0"><strong>E-mail</strong></td><td>${escapeHtml(email)}</td></tr>
+      ${phone ? `<tr><td style="padding:4px 12px 4px 0"><strong>Téléphone</strong></td><td>${escapeHtml(phone)}</td></tr>` : ''}
+      ${trade ? `<tr><td style="padding:4px 12px 4px 0"><strong>Métier</strong></td><td>${escapeHtml(trade)}</td></tr>` : ''}
       <tr><td style="padding:4px 12px 4px 0"><strong>Type de projet</strong></td><td>${escapeHtml(projectType)}</td></tr>
       <tr><td style="padding:4px 12px 4px 0"><strong>Reçu le</strong></td><td>${escapeHtml(receivedAt)}</td></tr>
       ${meta.ip ? `<tr><td style="padding:4px 12px 4px 0;color:#6B7280">IP</td><td style="color:#6B7280">${escapeHtml(meta.ip)}</td></tr>` : ''}
