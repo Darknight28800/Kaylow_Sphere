@@ -142,12 +142,11 @@ export const projects: Project[] = [
   {
     slug: 'trouve-ton-artisan',
     name: 'Trouve Ton Artisan (TTA)',
-    tagline: "Plateforme d'annuaire d'artisans.",
+    tagline: "Projet de démonstration : un annuaire d'artisans.",
     stack: ['React', 'Node.js', 'Express'],
-    type: 'Plateforme / annuaire',
-    status: 'en cours',
+    type: 'Projet de démonstration',
     context:
-      "Mettre en relation des particuliers et des artisans d'une région à travers un annuaire consultable et filtrable par métier et par secteur.",
+      "Projet de démonstration, avec des artisans fictifs. L'idée : mettre en relation des particuliers et des artisans d'une région à travers un annuaire consultable et filtrable par métier et par secteur.",
     solution:
       'Application React côté public, API Node.js/Express côté serveur, avec fiches artisans détaillées, recherche multi-critères et formulaire de mise en relation.',
     highlights: [
@@ -209,14 +208,14 @@ export const projects: Project[] = [
     url: 'https://facturepro.kaylowsphere.com/',
     name: 'FacturePro',
     tagline:
-      'SaaS gestion de devis et de facturation et de gestion financière pour freelances, PME et Grande Entreprise.',
-    stack: ['TypeScript', 'Express', 'Sequelize'],
+      'Logiciel en ligne de devis, de factures et de suivi financier pour indépendants et petites entreprises.',
+    stack: ['JavaScript', 'React', 'Node.js', 'Express', 'MySQL'],
     type: 'SaaS de facturation',
     status: 'en ligne',
     context:
       'Outil personnel devenu produit : aider les freelances à gérer devis, factures et suivi financier au même endroit, sans tableur.',
     solution:
-      'Back-end TypeScript / Express avec Sequelize pour la persistance, génération de devis et factures, suivi des encaissements et tableau de bord financier.',
+      'Interface React, API Node.js / Express en JavaScript et base de données MySQL : génération de devis et factures, suivi des encaissements et tableau de bord financier.',
     highlights: [
       'Devis et factures conformes',
       'Suivi des encaissements et des impayés',
