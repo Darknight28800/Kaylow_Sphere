@@ -420,7 +420,7 @@ export const extras: Offer[] = [
       '1 h de modifications par mois',
     ],
     rates: [
-      { label: 'Avec réservation en ligne', value: '90 € / mois' },
+      { label: 'Avec réservation ou outil', value: '90 € / mois' },
       { label: 'Associations', value: '30 € / mois' },
       { label: 'Hébergement et domaine', value: 'Non compris' },
     ],
@@ -502,6 +502,39 @@ export const priceOptions: PriceOption[] = [
     detail: 'Créneaux reliés à votre agenda, confirmations et rappels par e-mail.',
     price: 1500,
     from: true,
+  },
+];
+
+/** Outils pour gagner du temps, avec ou sans site (page /tarifs). */
+export const toolOffers: {
+  name: string;
+  detail: string;
+  price: number;
+  /** Haut de fourchette. */
+  priceMax?: number;
+  /** Affiche « dès » devant le prix. */
+  from?: boolean;
+  /** Suffixe du prix (ex. « / mois »). */
+  per?: string;
+}[] = [
+  {
+    name: "Automatisation d'une tâche",
+    detail: 'Relances de devis, accusés de réception, rappels : ce que vous refaites à la main.',
+    price: 350,
+    priceMax: 900,
+  },
+  {
+    name: 'Petit outil métier',
+    detail: 'Un outil simple pour un besoin précis : planning, suivi de contrats, stock.',
+    price: 1500,
+    from: true,
+  },
+  {
+    name: "Suivi de l'outil",
+    detail:
+      'Facultatif : surveillance, sauvegardes, mises à jour et 1 h de modifications par mois.',
+    price: 90,
+    per: '/ mois',
   },
 ];
 

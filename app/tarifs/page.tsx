@@ -16,6 +16,7 @@ import {
   priceFactors,
   priceOptions,
   pricingFaq,
+  toolOffers,
 } from '@/lib/site';
 import { pageMetadata } from '@/lib/seo';
 
@@ -158,6 +159,40 @@ export default function TarifsPage() {
             ))}
           </dl>
         </Reveal>
+      </Section>
+
+      {/* Outils et automatisation */}
+      <Section id="outils" className="scroll-mt-20 !pt-0">
+        <Reveal>
+          <SectionHeading
+            eyebrow="Outils et automatisation"
+            title="Moins de temps sur l'administratif"
+            intro="Avec ou sans site internet. Le prix est fixé dans le devis, avant de commencer. Les abonnements à des services extérieurs restent à part."
+          />
+        </Reveal>
+        <Reveal className="mt-12">
+          <dl className="flex flex-wrap gap-4">
+            {toolOffers.map((t) => (
+              <div
+                key={t.name}
+                className="glass w-full px-6 py-5 sm:w-[calc(50%-0.5rem)] lg:w-[340px]"
+              >
+                <dt className="font-medium text-white">{t.name}</dt>
+                <dd className="mt-1 font-heading text-2xl font-bold text-white">
+                  {t.from && <span className="text-sm font-medium text-white/60">dès </span>}
+                  {euro.format(t.price)}
+                  {t.priceMax && ` – ${euro.format(t.priceMax)}`}&nbsp;€
+                  {t.per && <span className="text-sm font-medium text-white/60"> {t.per}</span>}
+                </dd>
+                <dd className="mt-2 text-sm leading-relaxed text-white/65">{t.detail}</dd>
+              </div>
+            ))}
+          </dl>
+        </Reveal>
+        <p className="mt-6 max-w-4xl text-sm leading-relaxed text-white/60">
+          Besoin de plusieurs fonctions reliées entre elles ? C&apos;est la formule Sur mesure, à
+          partir de 4&nbsp;000&nbsp;€.
+        </p>
       </Section>
 
       {/* Maquette seule */}
