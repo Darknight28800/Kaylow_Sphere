@@ -6,6 +6,7 @@ import Testimonials from '@/components/Testimonials';
 import Reveal from '@/components/Reveal';
 import { Stagger, StaggerItem } from '@/components/Stagger';
 import ScrollParallax from '@/components/animations/ScrollParallax';
+import Enter from '@/components/Enter';
 import HeroTitle from '@/components/HeroTitle';
 import { BlackHoleHero, BlackHoleLayer, GravityPull } from '@/components/BlackHoleHero';
 import BigBang from '@/components/BigBang';
@@ -78,11 +79,8 @@ export default function HomePage() {
           />
           <div className="container-page relative w-full pt-10 sm:pt-14 lg:pt-16">
             <GravityPull>
-              <Stagger
-                gap={0.1}
-                className="giant-lit mx-auto flex max-w-5xl flex-col items-center text-center"
-              >
-                <StaggerItem>
+              <div className="giant-lit mx-auto flex max-w-5xl flex-col items-center text-center">
+                <Enter>
                   <p className="eyebrow mb-7">
                     <span
                       className="h-px w-12 bg-gradient-to-r from-transparent to-accent"
@@ -94,16 +92,16 @@ export default function HomePage() {
                       aria-hidden="true"
                     />
                   </p>
-                </StaggerItem>
+                </Enter>
                 <HeroTitle />
-                <StaggerItem>
+                <Enter delay={0.3}>
                   <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-white/70">
                     Je suis {site.legalName}, {site.roleFull.toLowerCase()}. J&apos;accompagne
                     indépendants, artisans et petites structures dans la conception de leur site ou
                     de leur application — de la première maquette à la mise en production.
                   </p>
-                </StaggerItem>
-                <StaggerItem>
+                </Enter>
+                <Enter delay={0.4}>
                   <div className="mt-9 flex flex-wrap items-center justify-center gap-4">
                     <Link href="/contact" className="btn-primary">
                       Demander un devis
@@ -113,8 +111,8 @@ export default function HomePage() {
                       Audit gratuit de mon site
                     </Link>
                   </div>
-                </StaggerItem>
-                <StaggerItem>
+                </Enter>
+                <Enter delay={0.5}>
                   <dl className="mt-12 flex flex-wrap justify-center gap-x-12 gap-y-6 border-t border-white/10 pt-7">
                     {proof.map(([term, desc], i) => (
                       <div
@@ -130,8 +128,8 @@ export default function HomePage() {
                       </div>
                     ))}
                   </dl>
-                </StaggerItem>
-              </Stagger>
+                </Enter>
+              </div>
             </GravityPull>
           </div>
         </div>

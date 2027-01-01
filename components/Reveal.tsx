@@ -1,14 +1,14 @@
 'use client';
 
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { m, useReducedMotion, type Variants } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 const MOTION_TAGS = {
-  div: motion.div,
-  li: motion.li,
-  section: motion.section,
-  article: motion.article,
-  span: motion.span,
+  div: m.div,
+  li: m.li,
+  section: m.section,
+  article: m.article,
+  span: m.span,
 } as const;
 
 interface RevealProps {

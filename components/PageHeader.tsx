@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react';
-import Reveal from './Reveal';
+import Enter from './Enter';
 
 interface PageHeaderProps {
   eyebrow: string;
@@ -20,7 +20,7 @@ export default function PageHeader({ eyebrow, title, intro, children }: PageHead
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 aura opacity-80" />
 
       <div className="container-page relative z-10 py-14 sm:py-24 lg:py-28">
-        <Reveal>
+        <Enter>
           <p className="eyebrow mb-6">
             <span
               className="h-px w-12 bg-gradient-to-r from-accent to-transparent"
@@ -33,7 +33,7 @@ export default function PageHeader({ eyebrow, title, intro, children }: PageHead
           </h1>
           {intro && <p className="mt-7 max-w-2xl text-lg leading-relaxed text-white/70">{intro}</p>}
           {children && <div className="mt-10 flex flex-wrap items-center gap-4">{children}</div>}
-        </Reveal>
+        </Enter>
       </div>
     </header>
   );

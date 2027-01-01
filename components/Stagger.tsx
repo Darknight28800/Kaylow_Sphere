@@ -1,12 +1,12 @@
 'use client';
 
-import { motion, useReducedMotion, type Variants } from 'framer-motion';
+import { m, useReducedMotion, type Variants } from 'framer-motion';
 import type { ReactNode } from 'react';
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
-const CONTAINER_TAGS = { div: motion.div, ol: motion.ol, ul: motion.ul } as const;
-const ITEM_TAGS = { div: motion.div, li: motion.li, article: motion.article } as const;
+const CONTAINER_TAGS = { div: m.div, ol: m.ol, ul: m.ul } as const;
+const ITEM_TAGS = { div: m.div, li: m.li, article: m.article } as const;
 
 interface StaggerProps {
   children: ReactNode;

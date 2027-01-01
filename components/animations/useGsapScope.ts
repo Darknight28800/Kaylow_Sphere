@@ -5,18 +5,18 @@
  * scope propre, avec nettoyage automatique (gsap.context) et respect de
  * `prefers-reduced-motion`.
  *
+ * GSAP est chargé après le premier affichage et passé en second argument.
+ *
  * Retourne une ref à poser sur l'élément conteneur ; les sélecteurs passés à
  * gsap dans `effect` sont automatiquement limités à cet élément.
  *
  * Exemple :
  *
  *   'use client';
- *   import { gsap } from 'gsap';
- *   import { ScrollTrigger } from 'gsap/ScrollTrigger';
  *   import { useGsapScope } from '@/components/animations/useGsapScope';
  *
  *   export default function Section() {
- *     const ref = useGsapScope<HTMLDivElement>(() => {
+ *     const ref = useGsapScope<HTMLDivElement>((_, { gsap }) => {
  *       gsap.from('.reveal-line', {
  *         yPercent: 40, opacity: 0, stagger: 0.1, ease: 'power3.out',
  *         scrollTrigger: { trigger: ref.current, start: 'top 75%' },
@@ -31,24 +31,31 @@
  *   }
  */
 
-import { useLayoutEffect, useRef, type RefObject } from 'react';
-import { gsap } from 'gsap';
-import { ScrollTrigger } from 'gsap/ScrollTrigger';
-
-gsap.registerPlugin(ScrollTrigger);
+import { useEffect, useRef, type RefObject } from 'react';
+type Gsap = typeof import('./gsap');
 
 export function useGsapScope<T extends HTMLElement>(
-  effect: (scope: RefObject<T | null>) => void,
+  effect: (scope: RefObject<T | null>, lib: Gsap) => void,
   deps: unknown[] = [],
 ): RefObject<T | null> {
   const ref = useRef<T>(null);
 
-  useLayoutEffect(() => {
+  useEffect(() => {
     if (!ref.current) return;
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-    const ctx = gsap.context(() => effect(ref), ref);
-    return () => ctx.revert();
+    let ctx: { revert: () => void } | undefined;
+    let cancelled = false;
+    void import('./gsap').then(
+      (lib) => {
+        if (!cancelled) ctx = lib.gsap.context(() => effect(ref, lib), ref);
+      },
+      () => {}, // échec du chargement : contenu affiché sans animation
+    );
+    return () => {
+      cancelled = true;
+      ctx?.revert();
+    };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, deps);
 

@@ -19,6 +19,8 @@ Chaque élément a été choisi par David sur une comparaison avant/après.
 | **Champ anti-robot** | les trois formulaires et leurs API | Renommé `ks_control` / `control` : l'ancien nom `company` pouvait être rempli par le navigateur, et la demande était perdue. |
 | **Lisibilité** | `components/SiteGalaxy.tsx`, `components/PageHeader.tsx`, `components/Footer.tsx` | Voile léger sur la galaxie des pages internes, en-têtes plus compacts, fond sombre du pied de page. |
 
+**Vitesse sur téléphone** (même jour) : le contenu visible à l'arrivée s'anime en CSS (`components/Enter.tsx`, `HeroTitle.tsx`, `app/template.tsx`) au lieu d'attendre framer-motion ; moteur d'animation chargé à part (`MotionProvider.tsx`, utiliser `m.div` et jamais `motion.div`) ; GSAP et Lenis chargés à la demande, pas de Lenis sur écran tactile ; seules les polices des titres sont préchargées. Effets et durée de l'intro inchangés. Règles : `components/animations/README.md`.
+
 **Menu** (`components/Header.tsx`, `nav` dans `lib/site.ts`) : cinq entrées et un sous-menu des quatre activités. Audit gratuit et Blog sont dans le pied de page.
 
 ## 0 ter. Session du 19/10/2026 — À EXÉCUTER EN PREMIER sur l'autre PC

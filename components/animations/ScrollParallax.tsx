@@ -20,7 +20,6 @@
  */
 
 import type { ReactNode } from 'react';
-import { gsap } from 'gsap';
 import { useGsapScope } from './useGsapScope';
 
 interface ScrollParallaxProps {
@@ -32,7 +31,7 @@ interface ScrollParallaxProps {
 
 export default function ScrollParallax({ children, className, speed = 0.3 }: ScrollParallaxProps) {
   const ref = useGsapScope<HTMLDivElement>(
-    (scope) => {
+    (scope, { gsap }) => {
       const el = scope.current;
       if (!el) return;
       gsap.to(el, {

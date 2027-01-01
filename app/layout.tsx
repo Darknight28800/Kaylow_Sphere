@@ -8,6 +8,7 @@ import BackToTop from '@/components/BackToTop';
 import ScrollProgress from '@/components/ScrollProgress';
 import SiteGalaxy from '@/components/SiteGalaxy';
 import Spotlight from '@/components/Spotlight';
+import MotionProvider from '@/components/animations/MotionProvider';
 import SmoothScroll from '@/components/animations/SmoothScroll';
 import { structuredData } from '@/lib/seo';
 import { site } from '@/lib/site';
@@ -29,6 +30,7 @@ const inter = localFont({
   ],
   variable: '--font-inter',
   display: 'swap',
+  preload: false, // chargée à l'usage : laisse la priorité au premier affichage
 });
 const poppins = localFont({
   src: [
@@ -46,6 +48,7 @@ const jetbrainsMono = localFont({
   ],
   variable: '--font-jetbrains-mono',
   display: 'swap',
+  preload: false, // chargée à l'usage : laisse la priorité au premier affichage
 });
 
 export const metadata: Metadata = {
@@ -89,19 +92,21 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData()) }}
         />
         <IntroLoader />
-        <ScrollProgress />
-        <SiteGalaxy />
-        <Spotlight />
-        <SmoothScroll>
-          <div id="app-shell" className="flex min-h-screen flex-col">
-            <Header />
-            <main id="contenu" tabIndex={-1} className="flex-1 outline-none">
-              {children}
-            </main>
-            <Footer />
-          </div>
-          <BackToTop />
-        </SmoothScroll>
+        <MotionProvider>
+          <ScrollProgress />
+          <SiteGalaxy />
+          <Spotlight />
+          <SmoothScroll>
+            <div id="app-shell" className="flex min-h-screen flex-col">
+              <Header />
+              <main id="contenu" tabIndex={-1} className="flex-1 outline-none">
+                {children}
+              </main>
+              <Footer />
+            </div>
+            <BackToTop />
+          </SmoothScroll>
+        </MotionProvider>
       </body>
     </html>
   );

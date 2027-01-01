@@ -9,7 +9,7 @@ import {
   type RefObject,
 } from 'react';
 import {
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useScroll,
@@ -118,12 +118,12 @@ export function GravityPull({ children }: { children: ReactNode }) {
   // Le conteneur externe reste fixe (mesure), l'interne est aspiré
   return (
     <div ref={outerRef}>
-      <motion.div
+      <m.div
         style={reduce ? undefined : { x, y, scale, rotate, opacity }}
         className="origin-center will-change-transform"
       >
         {children}
-      </motion.div>
+      </m.div>
     </div>
   );
 }

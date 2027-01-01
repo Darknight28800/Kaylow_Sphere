@@ -4,7 +4,7 @@ import Image from 'next/image';
 import { useMemo, type PointerEvent } from 'react';
 import {
   AnimatePresence,
-  motion,
+  m,
   useMotionValue,
   useReducedMotion,
   useSpring,
@@ -90,20 +90,20 @@ export default function ReceiptPrinter({
           >
             <span className="relative flex h-4 w-4 shrink-0 items-center justify-center">
               {phase === 'done' ? (
-                <motion.span
+                <m.span
                   initial={reduce ? false : { scale: 0.4, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   transition={{ duration: 0.35, ease: EASE }}
                   className="text-emerald-300"
                 >
                   <Icon name="check" className="h-4 w-4" />
-                </motion.span>
+                </m.span>
               ) : (
                 <span className="h-3.5 w-3.5 rounded-full border-2 border-accent/25 border-t-accent motion-safe:animate-spin" />
               )}
             </span>
             <AnimatePresence mode="wait" initial={false}>
-              <motion.span
+              <m.span
                 key={phase}
                 initial={reduce ? { opacity: 0 } : { opacity: 0, y: 6 }}
                 animate={{ opacity: 1, y: 0 }}
@@ -113,7 +113,7 @@ export default function ReceiptPrinter({
               >
                 {STATUS[phase]}
                 {phase !== 'done' && '…'}
-              </motion.span>
+              </m.span>
             </AnimatePresence>
           </div>
 
@@ -122,7 +122,7 @@ export default function ReceiptPrinter({
             {phase === 'sending' ? (
               <span className="beam-loader__fill" />
             ) : (
-              <motion.span
+              <m.span
                 className="block h-full rounded-full bg-gradient-to-r from-accent to-brand-400"
                 initial={reduce ? false : { width: '0%' }}
                 animate={{ width: '100%' }}
@@ -134,7 +134,7 @@ export default function ReceiptPrinter({
 
         {/* Fente de sortie, éclairée par la tête d'impression */}
         <div className="relative mx-2 mt-5 h-3 rounded-full bg-black shadow-[inset_0_2px_5px_rgba(0,0,0,0.95),0_1px_0_rgba(255,255,255,0.08)]">
-          <motion.span
+          <m.span
             aria-hidden="true"
             className="printer-head absolute inset-x-6 top-1/2 h-px -translate-y-1/2"
             animate={{ opacity: printing ? [0.35, 1, 0.5, 1] : 0.15 }}
@@ -148,7 +148,7 @@ export default function ReceiptPrinter({
       {/* Ticket — glisse hors de la fente (le haut est masqué sous l'imprimante) */}
       <div className="relative -mt-4 overflow-hidden px-3 pb-10 sm:px-6">
         {receipt && phase !== 'sending' && (
-          <motion.div
+          <m.div
             initial={reduce ? { opacity: 0 } : { y: '-100%' }}
             animate={reduce ? { opacity: 1 } : { y: FEED_Y }}
             transition={
@@ -161,7 +161,7 @@ export default function ReceiptPrinter({
             <TiltTicket disabled={!!reduce || phase !== 'done'}>
               <ReceiptPaper receipt={receipt} stamped={phase === 'done'} reduce={!!reduce} />
             </TiltTicket>
-          </motion.div>
+          </m.div>
         )}
       </div>
     </div>
@@ -202,9 +202,7 @@ function TiltTicket({ children, disabled }: { children: React.ReactNode; disable
 
   return (
     <div style={{ perspective: 1100 }} onPointerMove={onMove} onPointerLeave={reset}>
-      <motion.div style={disabled ? undefined : { rotateX: rx, rotateY: ry }}>
-        {children}
-      </motion.div>
+      <m.div style={disabled ? undefined : { rotateX: rx, rotateY: ry }}>{children}</m.div>
     </div>
   );
 }
@@ -399,7 +397,7 @@ function Stamp({ visible, reduce }: { visible: boolean; reduce: boolean }) {
   return (
     <AnimatePresence>
       {visible && (
-        <motion.div
+        <m.div
           aria-hidden="true"
           className="ticket-stamp pointer-events-none absolute right-3 top-3"
           initial={reduce ? { opacity: 0 } : { opacity: 0, scale: 1.9, rotate: -24 }}
@@ -447,7 +445,7 @@ function Stamp({ visible, reduce }: { visible: boolean; reduce: boolean }) {
               strokeLinejoin="round"
             />
           </svg>
-        </motion.div>
+        </m.div>
       )}
     </AnimatePresence>
   );

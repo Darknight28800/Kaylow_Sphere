@@ -1,6 +1,6 @@
 'use client';
 
-import { motion, useInView, useReducedMotion } from 'framer-motion';
+import { m, useInView, useReducedMotion } from 'framer-motion';
 import { useEffect, useRef, useState } from 'react';
 
 export interface ProcessStep {
@@ -27,7 +27,7 @@ export default function ProcessSteps({ steps }: { steps: ProcessStep[] }) {
       <div className="hidden lg:block">
         <div className="sticky top-32">
           <div className="relative h-[clamp(9rem,14vw,13rem)] overflow-hidden" aria-hidden="true">
-            <motion.span
+            <m.span
               key={current.num}
               initial={reduce ? false : { opacity: 0, y: 40, filter: 'blur(8px)' }}
               animate={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
@@ -35,7 +35,7 @@ export default function ProcessSteps({ steps }: { steps: ProcessStep[] }) {
               className="block bg-gradient-to-b from-white to-white/20 bg-clip-text font-heading text-[clamp(8rem,13vw,12rem)] font-bold leading-none tracking-[-0.06em] text-transparent"
             >
               {current.num}
-            </motion.span>
+            </m.span>
           </div>
           {/* Progression */}
           <div className="mt-8 flex gap-2">
